@@ -1,0 +1,8 @@
+@import 'tailwindcss';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Agar loyihada qandaydir maxsus global CSS kerak bo'lsa, shu yerga yozasiz.
+   Lekin body foni va matn rangi endi faqat layout.tsx orqali boshqariladi. */
+/* Asosiy shrift hajmini 90% ga tushiramiz */

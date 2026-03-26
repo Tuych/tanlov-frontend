@@ -1,0 +1,71 @@
+'use client';
+
+import React from 'react';
+import Link from 'next/link';
+import { Input } from '@/components/ui/Input';
+import AlertMessage from '@/components/ui/AlertMessage';
+import { useLogin } from './hooks/useLogin';
+
+export default function LoginPage() {
+  const { email, setEmail, handleSubmit, loading, error, criticalError, handleRetry } = useLogin();
+
+  if (criticalError) {
+    return (
+      <div className="flex items-center justify-center p-4">
+        <AlertMessage
+          title={criticalError.title}
+          message={criticalError.message}
+          onRetry={handleRetry}
+        />
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex items-center justify-center p-4">
+      <div className="w-full max-w-md rounded-3xl border border-gray-100 bg-white p-8 shadow-xl">
+        <div className="mb-8 text-center">
+          <h2 className="text-3xl font-bold text-gray-900">Xush kelibsiz!</h2>
+          <p className="mt-2 text-gray-500">Hisobga kirish uchun emailingizni kiriting</p>
+        </div>
+
+        {/* Bu yerda faqat "User topilmadi" kabi oddiy xatolar chiqadi */}
+        {error && (
+          <div className="mb-6 rounded-xl border border-red-100 bg-red-50 p-4 text-center text-sm text-red-600">
+            {error}
+          </div>
+        )}
+
+        <form onSubmit={handleSubmit} className="space-y-6">
+          <Input
+            label="Email manzilingiz"
+            type="email"
+            name="email"
+            required
+            placeholder="example@gmail.com"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            disabled={loading}
+          />
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full rounded-xl bg-gray-900 py-3.5 font-semibold text-white shadow-lg shadow-blue-200 transition disabled:opacity-90"
+          >
+            {loading ? 'Tekshirilmoqda...' : 'Kod olish'}
+          </button>
+        </form>
+
+        <div className="mt-8 text-center">
+          <p className="text-sm text-gray-600">
+            Hali hisobingiz yo'qmi?{' '}
+            <Link href="/register/" className="font-semibold text-blue-600 hover:underline">
+              Ro'yxatdan o'tish
+            </Link>
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
