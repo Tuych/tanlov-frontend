@@ -73,7 +73,8 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     } finally {
       setUser(null);
       localStorage.removeItem('is_authenticated');
-      window.location.href = '/register';
+      router.push('/register');
+      router.refresh();
     }
   };
 

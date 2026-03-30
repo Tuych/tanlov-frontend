@@ -47,16 +47,16 @@ export const useVerify = () => {
 
       switch (response.role) {
         case 'TEACHER':
-          window.location.href = '/dashboard/teacher';
+          router.push('/dashboard/teacher');
           break;
         case 'CENTER':
-          window.location.href = '/dashboard/center';
+          router.push('/dashboard/center');
           break;
         case 'STUDENT':
-          window.location.href = '/dashboard/student';
+          router.push('/dashboard/student');
           break;
         case 'ADMIN':
-          window.location.href = '/dashboard/admin';
+          router.push('/dashboard/admin');
           break;
         default:
           router.push('/');

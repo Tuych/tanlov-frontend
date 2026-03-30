@@ -64,17 +64,17 @@ export const useLoginVerify = () => {
 
       switch (response.role) {
         case 'TEACHER':
-          window.location.href = '/dashboard/teacher';
+          router.push('/dashboard/teacher');
           break;
         case 'CENTER':
-          window.location.href = '/dashboard/center';
+          router.push('/dashboard/center');
           break;
         case 'ADMIN':
-          window.location.href = '/dashboard/admin';
+          router.push('/dashboard/admin');
           break;
         case 'STUDENT':
         default:
-          window.location.href = '/dashboard/student';
+          router.push('/dashboard/student');
           break;
       }
     } catch (err: any) {
