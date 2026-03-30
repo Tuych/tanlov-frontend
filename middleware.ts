@@ -76,8 +76,9 @@ export async function middleware(request: NextRequest) {
       console.error('Middleware Token tasdiqlanmadi:', error);
 
       const response = NextResponse.redirect(new URL('/login', request.url));
-      response.cookies.delete('access_token');
-      response.cookies.delete('refresh_token');
+      // Cookie'larni aniq domen bilan o'chirish (o'rniga bo'sh qiymat va maxAge: 0 beramiz)
+      response.cookies.set('access_token', '', { maxAge: 0, domain: '.tanlov.app' });
+      response.cookies.set('refresh_token', '', { maxAge: 0, domain: '.tanlov.app' });
       return response;
     }
   }
