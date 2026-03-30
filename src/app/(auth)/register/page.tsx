@@ -16,7 +16,7 @@ export default function RegisterSelectRolePage() {
       id: 'teacher',
       href: '/register/teacher',
       title: "O'qituvchi",
-      description: "O'zingizning kurslaringizni e'lon qiling",
+      description: "Kurslaringizni e'lon qiling",
       icon: '👨‍🏫',
     },
     {

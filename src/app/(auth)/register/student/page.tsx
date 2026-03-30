@@ -24,9 +24,8 @@ export default function StudentRegisterPage() {
       <div className="w-full max-w-md rounded-3xl border border-gray-100 bg-white p-8 shadow-2xl backdrop-blur-xl">
         <div className="mb-8 text-center">
           <h2 className="text-2xl font-bold text-gray-900">
-            Foydalanuvchi sifatida ro'yxatdan o'ting
+            Ro'yhatdan o'tish
           </h2>
-          <p className="mt-2 text-sm text-gray-600">Kurslarni izlab toping, baholang, o'rganing</p>
         </div>
 
         <form onSubmit={handleSubmit} noValidate className="space-y-5">

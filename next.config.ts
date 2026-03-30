@@ -5,7 +5,7 @@ const nextConfig = {
       // 1. Cloudflare R2 manzili (Production va Local uchun)
       {
         protocol: 'https',
-        hostname: 'pub-9427a261347a48ed8aa0af377a510d59.r2.dev', // FAQAT domen nomi yoziladi (https:// olib tashlandi)
+        hostname: 'media.tanlov.app'
         port: '',
         pathname: '/**', // R2 dagi barcha rasmlarga ruxsat
       },
@@ -13,8 +13,8 @@ const nextConfig = {
       {
         protocol: 'http',
         hostname: '127.0.0.1', // FAQAT IP manzil yoziladi (http:// va /api olib tashlandi)
-        port: '8000', // Port alohida shu yerda yoziladi
-        pathname: '/**', // Backenddagi barcha rasmlarga ruxsat
+        port: '8000',
+        pathname: '/**',
       },
       // 3. Kelajakdagi Production backend manzili (Serverga chiqqanda)
       {

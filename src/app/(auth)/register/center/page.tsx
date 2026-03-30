@@ -14,7 +14,7 @@ export default function CenterRegisterPage() {
     <div className="flex items-start justify-center p-4">
       <div className="w-full max-w-md rounded-3xl border border-gray-100 bg-white p-8 shadow-sm backdrop-blur-xl">
         <div className="mb-8 text-center">
-          <h2 className="text-2xl font-bold text-gray-900">Markaz sifatida ro'yxatdan o'ting</h2>
+          <h2 className="text-2xl font-bold text-gray-900">Ro'yhatdan o'tish</h2>
         </div>
 
         {globalError ? (

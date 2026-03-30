@@ -198,18 +198,18 @@ export default function Header() {
                     </button>
                   </>
                 ) : (
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="flex flex-col space-y-3">
                     <Link
                       href="/login"
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className="rounded-xl border border-gray-200 bg-white px-2 py-3 text-center font-semibold text-gray-700 transition-colors hover:bg-gray-50"
+                      className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-center font-semibold text-gray-700 transition-colors hover:bg-gray-50"
                     >
                       Kirish
                     </Link>
                     <Link
                       href="/register"
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className="rounded-xl bg-gray-900 px-2 py-3 text-center font-semibold text-white shadow-md transition-colors hover:bg-gray-800"
+                      className="w-full rounded-xl bg-gray-900 px-4 py-3 text-center font-semibold text-white shadow-md transition-colors hover:bg-gray-800"
                     >
                       Ro'yxatdan o'tish
                     </Link>

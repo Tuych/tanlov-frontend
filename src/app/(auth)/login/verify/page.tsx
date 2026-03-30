@@ -41,21 +41,13 @@ function LoginVerifyContent() {
       )}
 
       <form onSubmit={handleVerify} className="space-y-6">
-        {/* Email (Readonly) */}
-        <div className="relative">
-          <Input
-            label="Email"
-            name="email_ro"
-            value={email}
-            disabled
-            className="cursor-not-allowed bg-gray-100 text-gray-700"
-          />
-        </div>
-
         {/* OTP Input */}
         <Input
           label="Tasdiqlash kodi"
           name="otp"
+          type="text"
+          inputMode="numeric"
+          pattern="[0-9]*"
           value={otp}
           onChange={(e) => setOtp(e.target.value)}
           placeholder="******"
@@ -69,7 +61,7 @@ function LoginVerifyContent() {
         <button
           type="submit"
           disabled={loading || otp.length < 6}
-          className="mt-2 w-full rounded-xl bg-gray-900 py-4 font-semibold text-white shadow-lg transition-all "
+          className="mt-6 w-full rounded-xl bg-gray-900 py-4 font-semibold text-white shadow-lg transition-all "
         >
           {loading ? 'Kirilmoqda...' : 'Kirish'}
         </button>

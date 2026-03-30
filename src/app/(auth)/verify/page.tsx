@@ -41,23 +41,14 @@ function VerifyContent() {
           )}
 
           <form onSubmit={handleVerify} className="space-y-6">
-            {/* 1. Email (O'zgartirib bo'lmaydi) */}
-            <div className="group relative">
-              <Input
-                label="Sizning Emailingiz"
-                name="email_readonly"
-                value={email}
-                disabled={true} // Readonly
-                onChange={() => {}}
-                className="cursor-not-allowed border-slate-200 bg-slate-50/50 text-slate-500"
-              />
-            </div>
-
-            {/* 2. OTP Input */}
+            {/* OTP Input */}
             <div>
               <Input
                 label="Tasdiqlash kodi"
                 name="otp"
+                type="text"
+                inputMode="numeric"
+                pattern="[0-9]*"
                 value={otp}
                 onChange={(e) => setOtp(e.target.value.replace(/\D/g, ''))} // Faqat raqam kiritishga ruxsat
                 placeholder="••••••"

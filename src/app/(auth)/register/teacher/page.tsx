@@ -28,10 +28,7 @@ export default function TeacherRegisterPage() {
     <div className="flex items-center justify-center p-4">
       <div className="w-full max-w-md rounded-2xl border border-gray-100 bg-white p-8 shadow-lg">
         <div className="mb-6 text-center">
-          <h2 className="text-2xl font-bold text-gray-900">O'qituvchi profili</h2>
-          <p className="mt-1 text-sm text-gray-500">
-            O'qituvchi sifatida kursingizni reklama qiling
-          </p>
+          <h2 className="text-2xl font-bold text-gray-900">Ro'yhatdan o'tish</h2>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">

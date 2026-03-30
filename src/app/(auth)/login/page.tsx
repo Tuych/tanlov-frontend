@@ -25,8 +25,7 @@ export default function LoginPage() {
     <div className="flex items-center justify-center p-4">
       <div className="w-full max-w-md rounded-3xl border border-gray-100 bg-white p-8 shadow-xl">
         <div className="mb-8 text-center">
-          <h2 className="text-3xl font-bold text-gray-900">Xush kelibsiz!</h2>
-          <p className="mt-2 text-gray-500">Hisobga kirish uchun emailingizni kiriting</p>
+          <h2 className="text-3xl font-bold text-gray-900">Kirish</h2>
         </div>
 
         {/* Bu yerda faqat "User topilmadi" kabi oddiy xatolar chiqadi */}
