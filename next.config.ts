@@ -5,7 +5,7 @@ const nextConfig = {
       // 1. Cloudflare R2 manzili (Production va Local uchun)
       {
         protocol: 'https',
-        hostname: 'media.tanlov.app'
+        hostname: 'media.tanlov.app',
         port: '',
         pathname: '/**', // R2 dagi barcha rasmlarga ruxsat
       },
