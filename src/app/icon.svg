@@ -1,14 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Oq fon (chetlari silliqlangan) -->
-  <rect width="512" height="512" rx="112" fill="#ffffff" />
+  <rect width="512" height="512" fill="#ffffff" />
 
-  <!-- "t" harfi (text-slate-900 -> #0f172a) -->
-  <!-- stroke orqali haqiqiy harf shaklini chizamiz -->
-  <g stroke="#0f172a" stroke-width="80" stroke-linecap="butt" fill="none">
-    <!-- Gorizontal chiziq -->
-    <line x1="120" y1="210" x2="280" y2="210" />
-    <!-- Vertikal tana va pastki qayrilma dumi -->
-    <path d="M 190 120 L 190 310 A 70 70 0 0 0 260 380 L 290 380" />
-  </g>
-
+  <circle cx="256" cy="256" r="160" fill="#0a0a0a" />
 </svg>

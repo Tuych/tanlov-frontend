@@ -21,7 +21,7 @@ export default function Home() {
             O'zbekistondagi eng yaxshi kurs, o'qituvchi va markazlarni toping
           </h1>
 
-          <div className="mx-auto mb-12 flex max-w-3xl justify-center rounded-xl border border-gray-100 bg-white p-6 shadow-sm backdrop-blur-md">
+          <div className="mx-auto w-full max-w-4xl flex justify-center">
             <SearchBlock
               onSearch={handleSearchNavigation}
               placeholder="Ingliz tili..."
@@ -33,7 +33,7 @@ export default function Home() {
         {/* 2. "3 QADAMDA BOSHLANG" */}
         <div className="mx-auto mb-16 max-w-4xl">
           <div className="mb-12 rounded-xl border border-gray-100/80 bg-white p-8 shadow-sm backdrop-blur-md">
-            <h2 className="mb-8 text-center text-3xl font-bold text-gray-900">
+            <h2 className="mb-8 text-center text-3xl font-medium text-gray-900">
               3 qadamda boshlang
             </h2>
             <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
@@ -99,7 +99,7 @@ export default function Home() {
         <div className="text-center">
           <Link
             href="/courses"
-            className="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-8 py-4 text-lg font-bold text-gray-900 shadow-md transition hover:bg-gray-50 hover:shadow-lg"
+            className="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-8 py-4 text-lg font-medium text-gray-900 shadow-sm transition hover:bg-gray-50 hover:shadow-lg"
           >
             Barcha kurslarni ko'rish
           </Link>

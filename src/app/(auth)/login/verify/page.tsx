@@ -43,7 +43,6 @@ function LoginVerifyContent() {
       <form onSubmit={handleVerify} className="space-y-6">
         {/* OTP Input */}
         <Input
-          label="Tasdiqlash kodi"
           name="otp"
           type="text"
           inputMode="numeric"

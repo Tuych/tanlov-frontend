@@ -52,6 +52,14 @@ export default function ContactCards() {
 
           {/* O'ng taraf: Tugmalar */}
           <div className="flex flex-shrink-0 items-center gap-2 sm:gap-3">
+            <button
+              onClick={() => handleCopy(contact.copyText, contact.title)}
+              className="flex items-center justify-center rounded-xl bg-gray-50 p-2.5 text-gray-900 transition-colors hover:bg-indigo-50 hover:text-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 sm:p-3"
+              title="Nusxalash"
+            >
+              <Copy className="h-5 w-5" />
+            </button>
+
             <a
               href={contact.actionUrl}
               target="_blank"
@@ -61,14 +69,6 @@ export default function ContactCards() {
             >
               <ExternalLink className="h-5 w-5" />
             </a>
-
-            <button
-              onClick={() => handleCopy(contact.copyText, contact.title)}
-              className="flex items-center justify-center rounded-xl bg-gray-50 p-2.5 text-gray-900 transition-colors hover:bg-indigo-50 hover:text-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 sm:p-3"
-              title="Nusxalash"
-            >
-              <Copy className="h-5 w-5" />
-            </button>
           </div>
         </div>
       ))}

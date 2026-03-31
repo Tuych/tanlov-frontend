@@ -8,7 +8,7 @@ export default function AboutPage() {
   const router = useRouter();
 
   return (
-    <div className="px-5 pt-8 pb-16 md:pt-12 md:pb-24">
+    <div className="px-5 pb-16 md:pt-12 md:pb-24">
       <div className="mx-auto max-w-3xl">
         {/* Sarlavha qismi */}
         <header className="mb-12 text-center">
@@ -92,7 +92,7 @@ export default function AboutPage() {
           <h3 className="mb-4 text-xl font-semibold text-gray-900 md:text-2xl">
             Katta o'zgarishlarni yolg'iz amalga oshirib bo'lmaydi
           </h3>
-          <p className="mx-auto max-w-xl text-base leading-relaxed font-light text-gray-800">
+          <p className="mx-auto max-w-xl text-left leading-relaxed font-light text-gray-800">
             Biz shaffof platformani yaratdik, ammo uning haqiqiy kuchi — sizsiz. O'z tajribangiz
             bilan o'rtoqlashish va ishonchsiz e'lonlarga befarq bo'lmaslik orqali ta'lim sifatini
             birgalikda himoya qilamiz. Kelajak uchun ishonchli tanlov maydonini yaratishda bizga
@@ -104,7 +104,7 @@ export default function AboutPage() {
         <div className="flex justify-center md:justify-start">
           <button
             onClick={() => router.back()}
-            className="group flex items-center rounded-xl border border-gray-200 bg-white px-5 py-2.5 text-sm font-medium text-gray-600 shadow-sm transition-all hover:bg-gray-50 hover:text-gray-900"
+            className="group flex items-center rounded-xl border border-gray-200 bg-white px-5 py-2.5 text-sm font-medium text-gray-900 shadow-sm transition-all hover:bg-gray-50 hover:text-gray-900"
           >
             <svg
               className="mr-2 h-4 w-4 transform transition-transform group-hover:-translate-x-1"

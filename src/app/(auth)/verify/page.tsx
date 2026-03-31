@@ -44,7 +44,6 @@ function VerifyContent() {
             {/* OTP Input */}
             <div>
               <Input
-                label="Tasdiqlash kodi"
                 name="otp"
                 type="text"
                 inputMode="numeric"

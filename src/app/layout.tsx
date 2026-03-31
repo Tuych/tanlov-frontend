@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   keywords: ['kurslar', 'repetitorlar', 'o\'quv markazlari', 'ta\'lim', 'IT kurslar', 'ingliz tili', 'tanlov'],
   openGraph: {
     title: 'tanlov.app - o\'zingizga kerakli kurslarni toping',
-    description: 'O\'zbekistondagi eng yaxshi o\'quv kurslari, o\'qituvchilar va o\'quv markazlarini toping.',
+    description: "O\'zbekistondagi eng yaxshi o\'quv kurslari, o\'qituvchilar va o\'quv markazlarini toping, solishtiring va tanlang.",
     url: 'https://tanlov.app',
     siteName: 'tanlov.app',
     locale: 'uz_UZ',

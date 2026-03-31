@@ -70,7 +70,7 @@ export default async function Image() {
             display: 'flex',
           }}
         >
-          O'zbekistondagi eng yaxshi kurs, o'qituvchi va markazlarni toping
+          Kerakli kurslarni topish endi muammo emas
         </div>
 
         {/* Pastki qismdagi domen yozuvi: blue-600 va chiroyli badge dizayni */}
