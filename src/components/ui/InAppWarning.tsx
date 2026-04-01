@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { useInAppBrowser } from '@/hooks/useInAppBrowser';
+import { useInAppBrowser } from '@/app/hooks/useInAppBrowser';
 import { ExternalLink, Copy, Check, X } from 'lucide-react';
 
 export default function InAppWarning() {
