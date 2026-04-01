@@ -165,7 +165,7 @@ export default function PublicStudentProfilePage({ params }: { params: Promise<{
           <div className="flex justify-center border-t border-slate-100 bg-white p-5">
             <button
               onClick={openReportModal}
-              className="flex items-center gap-2 rounded-lg bg-red-50 px-4 py-2 text-sm font-medium text-red-600 transition-colors"
+              className="flex items-center gap-2  px-4 py-2 text-sm font-medium text-red-600 transition-colors"
             >
               <span>Ushbu profildan shikoyat qilish</span>
             </button>

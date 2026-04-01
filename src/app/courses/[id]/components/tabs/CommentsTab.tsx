@@ -165,7 +165,7 @@ export const CommentsTab: React.FC<CommentsTabProps> = (props) => {
               <button
                 type="submit"
                 disabled={!commentText.trim() || isPostingComment}
-                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-all duration-200 ${
+                className={`flex h-9 w-9 shrink-0 items-center justify-center mr-2 rounded-full transition-all duration-200 ${
                   !commentText.trim() || isPostingComment
                     ? 'bg-transparent text-gray-600'
                     : 'bg-blue-500 text-white shadow-sm hover:scale-105 hover:bg-blue-600'
@@ -256,6 +256,7 @@ export const CommentsTab: React.FC<CommentsTabProps> = (props) => {
                       placeholder={`@${review.user.full_name} ga javob...`}
                       className="flex-1 border-b border-gray-200 bg-transparent py-1 text-sm transition-colors outline-none placeholder:text-gray-400 focus:border-gray-400"
                       autoFocus
+                      enterKeyHint="send"
                     />
                     <button
                       type="submit"

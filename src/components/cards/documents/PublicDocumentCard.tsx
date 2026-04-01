@@ -35,9 +35,17 @@ const TYPE_CONFIG: Record<string, { icon: React.ReactNode; color: string; label:
 export default function PublicDocumentCard({ doc }: PublicDocumentCardProps) {
   const config = TYPE_CONFIG[doc.type] || TYPE_CONFIG['other'];
 
+  const fileUrl = getFullImageUrl(doc.file || '');
+  // Fayl kengaytmasini tekshirish (Rasmmi yoki Hujjat?)
+  const isImage = /\.(jpeg|jpg|gif|png|webp|svg)$/i.test(fileUrl);
+
+  const href = isImage
+    ? fileUrl
+    : `https://docs.google.com/viewer?url=${encodeURIComponent(fileUrl)}&embedded=true`;
+
   return (
     <a
-      href={getFullImageUrl(doc.file || '')}
+      href={href}
       target="_blank"
       rel="noopener noreferrer"
       title={doc.title || 'Hujjatni ochish'}

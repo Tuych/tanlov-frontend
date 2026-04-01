@@ -36,7 +36,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="uz" className="scroll-smooth">
+    <html lang="uz">
       <body
         className={`${poppins.className} flex min-h-screen flex-col overflow-x-hidden bg-white pt-25 text-gray-800`}
       >

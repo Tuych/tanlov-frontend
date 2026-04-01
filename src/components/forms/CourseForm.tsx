@@ -466,6 +466,7 @@ export const CourseForm: React.FC<CourseFormProps> = ({ role }) => {
             <label className="block text-sm font-bold text-gray-700">Asosiy Rasm *</label>
             <p className="mb-2 text-[11px] text-gray-500">
               Kurs kartochkasida ko'rinadi (Max: 5MB)
+              16:9 (YouTube formati)
             </p>
 
             <input
@@ -482,7 +483,10 @@ export const CourseForm: React.FC<CourseFormProps> = ({ role }) => {
             className={`flex flex-col items-center justify-center rounded-xl border-2 border-dashed p-4 text-center transition-colors ${errors.video ? 'border-red-400 bg-red-50' : 'border-gray-300 bg-gray-50 hover:border-purple-400'}`}
           >
             <label className="block text-sm font-bold text-gray-700">Video Lavha *</label>
-            <p className="mb-2 text-[11px] text-gray-500">Qisqa video (MP4, Max: 100MB)</p>
+            <p className="mb-2 text-[11px] text-gray-500">
+                Qisqa video (MP4, Max: 100MB)
+                Format 16:9 (YouTube formati)
+            </p>
 
             <input
               type="file"

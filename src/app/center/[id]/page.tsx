@@ -173,9 +173,9 @@ export default function CenterPublicProfilePage() {
         <div className="mt-8 flex justify-center">
           <button
             onClick={openReportModal}
-            className="flex items-center gap-2 rounded-xl bg-red-50 px-4 py-2 text-sm font-medium text-red-700 transition-colors"
+            className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-red-600 transition-colors"
           >
-            Ushbu markaz ustidan shikoyat yuborish
+            Shikoyat yuborish
           </button>
         </div>
 

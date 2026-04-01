@@ -85,7 +85,7 @@ export const CourseMedia = ({
         </div>
       )}
 
-      {course.video && (!isPlaying || !hasStarted) && !isWaiting && (
+      {course.video && !hasStarted && !isWaiting && (
         <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center">
           <div
             onClick={togglePlayPause}

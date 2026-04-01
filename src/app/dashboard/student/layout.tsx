@@ -9,7 +9,7 @@ function DashboardLayoutContent({ children }: { children: React.ReactNode }) {
   const { isSidebarOpen, toggleSidebar, closeSidebar } = useStudentDashboard();
 
   return (
-    <div className="flex min-h-screen items-start">
+    <div className="flex items-start">
       {/* Sidebar - Context holati bo'yicha ochilib/yopiladi */}
       <Sidebar isOpen={isSidebarOpen} onClose={closeSidebar} />
 

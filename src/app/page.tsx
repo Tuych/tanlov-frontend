@@ -101,7 +101,7 @@ export default function Home() {
             href="/courses"
             className="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-8 py-4 text-lg font-medium text-gray-900 shadow-sm transition hover:bg-gray-50 hover:shadow-lg"
           >
-            Barcha kurslarni ko'rish
+            Kurslarni ko'rish
           </Link>
         </div>
       </div>
