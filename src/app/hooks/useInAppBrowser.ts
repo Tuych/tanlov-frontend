@@ -18,18 +18,12 @@ export const useInAppBrowser = () => {
 
     const userAgent = navigator.userAgent || navigator.vendor || (window as any).opera;
 
-    // Eng keng tarqalgan ichki brauzerlar ro'yxati (Telegram asosiysi)
-    const inAppAgents = [
-      'Telegram',
-      'FBAV', // Facebook
-      'FBAN',
-      'Instagram',
-      'Line',
-      'Viber'
-    ];
+    // KATTA-KICHIK harflarga farqsiz Regex tekshiruvi (Muammoni hal qiluvchi qism):
+    const inAppRegex = /Telegram|FBAV|FBAN|Instagram|Line|Viber/i;
 
-    const isMatch = inAppAgents.some((agent) => userAgent.includes(agent));
-    setIsInApp(isMatch);
+    if (inAppRegex.test(userAgent)) {
+      setIsInApp(true);
+    }
   }, []);
 
   const dismissWarning = () => {
@@ -37,6 +31,5 @@ export const useInAppBrowser = () => {
     setIsDismissed(true);
   };
 
-  // isClient orqali Next.js dagi Hydration muammosining oldini olamiz
   return { isInApp: isClient ? isInApp : false, isDismissed, dismissWarning };
 };
