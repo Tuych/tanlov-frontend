@@ -61,7 +61,7 @@ export default async function Image() {
         {/* Platformaning qisqacha tavsifi: To'qroq qora rangda */}
         <div
           style={{
-            fontSize: '42px',
+            fontSize: '44px',
             color: '#111827', // gray-900 (To'qroq qora)
             fontWeight: 600,
             textAlign: 'center',

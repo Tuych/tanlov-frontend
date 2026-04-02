@@ -4,30 +4,39 @@ import { useState, useEffect } from 'react';
 
 export const useInAppBrowser = () => {
   const [isInApp, setIsInApp] = useState(false);
-  const [browserName, setBrowserName] = useState<string | null>(null);
+  const [isDismissed, setIsDismissed] = useState(false);
+  const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
-    // Faqat client-side ishlashiga ishonch hosil qilamiz
-    if (typeof window === 'undefined') return;
+    setIsClient(true);
 
-    const userAgent = navigator.userAgent || navigator.vendor;
+    // Foydalanuvchi oldin yopib qo'ygan bo'lsa, qayta ko'rsatmaymiz
+    if (sessionStorage.getItem('inAppWarningDismissed') === 'true') {
+      setIsDismissed(true);
+      return;
+    }
 
-    // Asosiy In-App brauzerlarni aniqlash uchun Regex
-    const rules = [
-      { match: /Telegram/i, name: 'Telegram' },
-      { match: /Instagram/i, name: 'Instagram' },
-      { match: /FBAN|FBAV/i, name: 'Facebook' },
-      { match: /Line/i, name: 'Line' },
+    const userAgent = navigator.userAgent || navigator.vendor || (window as any).opera;
+
+    // Eng keng tarqalgan ichki brauzerlar ro'yxati (Telegram asosiysi)
+    const inAppAgents = [
+      'Telegram',
+      'FBAV', // Facebook
+      'FBAN',
+      'Instagram',
+      'Line',
+      'Viber'
     ];
 
-    for (const rule of rules) {
-      if (rule.match.test(userAgent)) {
-        setIsInApp(true);
-        setBrowserName(rule.name);
-        break;
-      }
-    }
+    const isMatch = inAppAgents.some((agent) => userAgent.includes(agent));
+    setIsInApp(isMatch);
   }, []);
 
-  return { isInApp, browserName };
+  const dismissWarning = () => {
+    sessionStorage.setItem('inAppWarningDismissed', 'true');
+    setIsDismissed(true);
+  };
+
+  // isClient orqali Next.js dagi Hydration muammosining oldini olamiz
+  return { isInApp: isClient ? isInApp : false, isDismissed, dismissWarning };
 };
