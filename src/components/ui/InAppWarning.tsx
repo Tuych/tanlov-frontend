@@ -1,16 +1,20 @@
 'use client';
 
-import React, { useState } from 'react';
-import { useInAppBrowser } from '@/app/hooks/useInAppBrowser';
+import React, { useState, useEffect } from 'react';
+import { useInAppBrowser } from '@/app/hooks/useInAppBrowser'; // Yoki sizdagi to'g'ri manzil
 import { ExternalLink, Copy, Check, X } from 'lucide-react';
 
-export default function InAppWarning() {
+export default function InAppModal() {
   const { isInApp, browserName } = useInAppBrowser();
   const [copied, setCopied] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
 
-  // Agar oddiy brauzerda bo'lsa yoki foydalanuvchi bannerni yopgan bo'lsa, hech narsa ko'rsatmaymiz
-  if (!isInApp || !isVisible) return null;
+  // Next.js SSR da xatolik bermasligi va faqat brauzerda ishlashi uchun
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const handleCopy = async () => {
     try {
@@ -22,42 +26,55 @@ export default function InAppWarning() {
     }
   };
 
-  return (
-    <div className="fixed top-0 left-0 right-0 z-[100] bg-indigo-600 px-4 py-3 text-white shadow-md animate-in slide-in-from-top duration-500">
-      <div className="container mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 sm:flex-row">
+  // 1. Agar komponent hali brauzerda yuklanmagan bo'lsa, hech narsa ko'rsatmaymiz
+  if (!mounted) return null;
 
-        <div className="flex items-start gap-3">
-          <div className="mt-0.5 rounded-full bg-indigo-500 p-1.5">
-            <ExternalLink size={18} />
-          </div>
-          <div className="text-sm md:text-base">
-            <p className="font-medium">
-              Siz hozir saytni {browserName} ichida ochiq holatda ko'ryapsiz.
-            </p>
-            <p className="text-indigo-100 mt-1 text-xs md:text-sm">
-              Tizimga kirish va kurslarni saqlashda muammo bo'lmasligi uchun, iltimos, yuqoridagi <strong>3 ta nuqtani</strong> bosib <strong>"Brauzerda ochish"</strong>ni tanlang.
-            </p>
-          </div>
+  // 2. Agar in-app brauzer bo'lmasa yoki foydalanuvchi yopgan bo'lsa, yashiramiz
+  if (!isInApp || !isVisible) return null;
+
+  return (
+    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-gray-900/60 p-4 backdrop-blur-sm transition-all">
+      {/* Modal oynasi */}
+      <div className="relative w-full max-w-md animate-in zoom-in-95 duration-300 rounded-2xl bg-white p-6 shadow-2xl">
+
+        {/* Yopish tugmasi */}
+        <button
+          onClick={() => setIsVisible(false)}
+          className="absolute right-4 top-4 rounded-full p-1 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-700"
+          aria-label="Yopish"
+        >
+          <X size={20} />
+        </button>
+
+        <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-indigo-100 text-indigo-600">
+          <ExternalLink size={24} />
         </div>
 
-        <div className="flex w-full items-center justify-end gap-3 sm:w-auto">
+        <h3 className="mb-2 text-xl font-bold text-gray-900">
+          Ilovadan tashqarida oching
+        </h3>
+
+        <p className="mb-6 text-sm text-gray-600 leading-relaxed">
+          Siz hozir saytni <strong>{browserName || 'ichki brauzer'}</strong> ichida ko'ryapsiz.
+          Tizimga kirish va hisobingizdan to'liq foydalanish uchun yuqoridagi <strong>3 ta nuqtani</strong> bosib, saytni asosiy brauzerda (Chrome, Safari) oching.
+        </p>
+
+        <div className="flex flex-col gap-3">
           <button
             onClick={handleCopy}
-            className="flex items-center gap-2 rounded-lg bg-indigo-500/50 px-3 py-2 text-sm font-medium transition-colors hover:bg-indigo-500"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
           >
-            {copied ? <Check size={16} className="text-green-300" /> : <Copy size={16} />}
-            {copied ? 'Nusxa olindi' : 'Linkni nusxalash'}
+            {copied ? <Check size={18} /> : <Copy size={18} />}
+            {copied ? 'Link nusxalandi!' : 'Sayt linkini nusxalash'}
           </button>
 
           <button
             onClick={() => setIsVisible(false)}
-            className="rounded-lg p-2 transition-colors hover:bg-indigo-500"
-            aria-label="Yopish"
+            className="w-full rounded-xl px-4 py-3 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100"
           >
-            <X size={20} />
+            Tushundim, davom etish
           </button>
         </div>
-
       </div>
     </div>
   );
