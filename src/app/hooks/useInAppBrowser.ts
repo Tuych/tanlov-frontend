@@ -4,32 +4,30 @@ import { useState, useEffect } from 'react';
 
 export const useInAppBrowser = () => {
   const [isInApp, setIsInApp] = useState(false);
-  const [isDismissed, setIsDismissed] = useState(false);
-  const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
-    setIsClient(true);
+    const checkInAppBrowser = () => {
+      const ua = navigator.userAgent || navigator.vendor || (window as any).opera;
 
-    // Foydalanuvchi oldin yopib qo'ygan bo'lsa, qayta ko'rsatmaymiz
-    if (sessionStorage.getItem('inAppWarningDismissed') === 'true') {
-      setIsDismissed(true);
-      return;
-    }
+      // Kengaytirilgan va aniq ishlaydigan Regex qoidalari
+      const rules = [
+        'WebView', // Umumiy Android WebView
+        '(iPhone|iPod|iPad)(?!.*Safari\/)', // iOS da Safari bo'lmagan barcha holatlar
+        'Android.*(wv|\.0\.0\.0)', // Android dagi yashirin WebViewlar
+        'Telegram',
+        'Instagram',
+        'FBAN', // Facebook App Native
+        'FBAV', // Facebook App Video/View
+        'Viber',
+        'Line'
+      ];
 
-    const userAgent = navigator.userAgent || navigator.vendor || (window as any).opera;
+      const regex = new RegExp(`(${rules.join('|')})`, 'ig');
+      return Boolean(ua.match(regex));
+    };
 
-    // KATTA-KICHIK harflarga farqsiz Regex tekshiruvi (Muammoni hal qiluvchi qism):
-    const inAppRegex = /Telegram|FBAV|FBAN|Instagram|Line|Viber/i;
-
-    if (inAppRegex.test(userAgent)) {
-      setIsInApp(true);
-    }
+    setIsInApp(checkInAppBrowser());
   }, []);
 
-  const dismissWarning = () => {
-    sessionStorage.setItem('inAppWarningDismissed', 'true');
-    setIsDismissed(true);
-  };
-
-  return { isInApp: isClient ? isInApp : false, isDismissed, dismissWarning };
+  return { isInApp };
 };
