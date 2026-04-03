@@ -8,6 +8,7 @@ export default function InAppBrowserWarning() {
   const { isInApp } = useInAppBrowser();
   const [isCopied, setIsCopied] = useState(false);
 
+  // Agar oddiy brauzerda bo'lsa, bu komponent hech narsa render qilmaydi
   if (!isInApp) return null;
 
   const handleCopyLink = async () => {
@@ -20,7 +21,7 @@ export default function InAppBrowserWarning() {
     }
   };
 
-  // Android foydalanuvchilarini to'g'ridan-to'g'ri Chrome'ga otib yuborish uchun Intent URL
+  // Android foydalanuvchilari uchun to'g'ridan-to'g'ri Chrome dasturini ochib beruvchi maxsus URL
   const getAndroidIntentUrl = () => {
     if (typeof window !== 'undefined') {
       const host = window.location.host;
@@ -31,11 +32,11 @@ export default function InAppBrowserWarning() {
   };
 
   return (
-    // z-[9999] butun layout'ni yopib turishini ta'minlaydi, pointer-events-auto ekranni "qotirib" qo'yadi
-    <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-gray-900/95 px-4 backdrop-blur-md">
+    // Z-index eng baland qilingan va pointer-events butun ekranni egallaydi
+    <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-gray-900/95 px-4 backdrop-blur-md transition-all">
       <div className="w-full max-w-md overflow-hidden rounded-2xl bg-white shadow-2xl animate-in zoom-in-95 duration-300">
 
-        {/* Yuqori qizil ogohlantirish qismi */}
+        {/* Yuqori xabar qismi */}
         <div className="bg-red-50 p-6 text-center">
           <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-red-100 text-red-600">
             <AlertTriangle size={32} />
@@ -44,11 +45,11 @@ export default function InAppBrowserWarning() {
             Cheklangan Brauzer!
           </h2>
           <p className="text-sm leading-relaxed text-gray-600">
-            Siz hozir ilova ichki brauzeridasiz (Telegram/Instagram). Platformadan to'liq foydalanish va ro'yxatdan o'tishda xatoliklar chiqmasligi uchun saytni <strong>Google Chrome</strong> yoki <strong>Safari</strong> da ochishingiz shart.
+            Siz hozir ilova ichki brauzeridasiz. Platformadan to'liq foydalanish va ro'yxatdan o'tishda xatoliklar chiqmasligi uchun saytni <strong>Google Chrome</strong> yoki <strong>Safari</strong> da ochishingiz shart.
           </p>
         </div>
 
-        {/* Amallar qismi */}
+        {/* Amallar (Tugmalar) qismi */}
         <div className="flex flex-col gap-3 p-6 bg-white">
           <a
             href={getAndroidIntentUrl()}
@@ -76,7 +77,7 @@ export default function InAppBrowserWarning() {
             ) : (
               <>
                 <Copy size={20} />
-                Linkni nusxalab olish
+                Linkni nusxalash
               </>
             )}
           </button>
