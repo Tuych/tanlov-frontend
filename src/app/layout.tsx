@@ -39,7 +39,7 @@ export default function RootLayout({
   return (
     <html lang="uz">
       <body
-        className={`${poppins.className} flex min-h-screen flex-col overflow-x-hidden bg-white pt-25 text-gray-800`}
+        className={`${poppins.className} flex min-h-screen flex-col overflow-x-hidden bg-white pt-24 text-gray-800`}
       >
         {/* AuthProvider butun ilovani o'rab turadi */}
         <AuthProvider>

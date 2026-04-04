@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Copy, CheckCircle2, Compass, MoreVertical, Share } from 'lucide-react';
+import { Copy, CheckCircle2, Compass, MoreVertical, Share, ExternalLink } from 'lucide-react';
 import { useInAppBrowser } from '@/app/hooks/useInAppBrowser';
 
 export default function InAppBrowserWarning() {
@@ -26,9 +26,6 @@ export default function InAppBrowserWarning() {
 
         {/* Do'stona kirish qismi */}
         <div className="bg-blue-50 p-6 text-center">
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-blue-100 text-blue-600 shadow-sm">
-            <Compass size={32} />
-          </div>
           <h2 className="mb-2 text-xl font-bold text-gray-900 sm:text-2xl">
             Asosiy brauzerga o'tamizmi?
           </h2>
@@ -60,7 +57,10 @@ export default function InAppBrowserWarning() {
                 <span className="mx-1 inline-flex items-center justify-center rounded bg-blue-200/50 p-1">
                   <MoreVertical size={14} className="text-blue-900" />
                 </span>
-                bosing va menyudan <strong>"Brauzerda ochish"</strong> (yoki Chrome orqali ochish) qatorini tanlang.
+                bosing va menyudan <strong>"Brauzerda ochish"</strong> yoki
+                <span>
+                    <ExternalLink size={14}/>  ...orqli ochish
+                </span>  qatorini tanlang.
               </div>
             )}
           </div>
@@ -68,7 +68,7 @@ export default function InAppBrowserWarning() {
           <div className="relative flex items-center py-2">
             <div className="flex-grow border-t border-gray-100"></div>
             <span className="mx-4 shrink-0 text-[10px] font-medium uppercase tracking-wider text-gray-400">
-              Yoki oddiy nusxalash
+              Yoki Havolani nusxalab brawzerda oching
             </span>
             <div className="flex-grow border-t border-gray-100"></div>
           </div>

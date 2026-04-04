@@ -21,12 +21,8 @@ export default function CoursesPage() {
       */}
       <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8">
 
-        {/* Sarlavha */}
-        <div className="mb-8 mt-4 text-center">
-        </div>
-
         {/* Qidiruv Paneli */}
-        <div className="mb-10 flex justify-center">
+        <div className="mb-6 sm:mb-8 lg:mb-10 mt-4 sm:mt-6 flex justify-center">
           <SearchBlock
             onSearch={handleSearch}
             placeholder="Kurs, ustoz yoki markaz qidiring..."

@@ -111,8 +111,8 @@ export default function CenterPublicProfilePage() {
                       )}
 
                     </div>
-                    <div>
-                      <h3 className="truncate text-lg font-bold text-gray-900 transition">
+                    <div className="flex-1 min-w-0">
+                      <h3 className="truncate text-base font-bold text-gray-900 transition">
                         {t.full_name}
                       </h3>
                       <p className="text-sm font-medium text-gray-700">
