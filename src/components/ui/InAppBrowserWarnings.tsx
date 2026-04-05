@@ -57,10 +57,10 @@ export default function InAppBrowserWarning() {
                 <span className="mx-1 inline-flex items-center justify-center rounded bg-blue-200/50 p-1">
                   <MoreVertical size={14} className="text-blue-900" />
                 </span>
-                bosing va menyudan <strong>"Brauzerda ochish"</strong> yoki
-                <span>
-                    <ExternalLink size={14}/>  ...orqli ochish
-                </span>  qatorini tanlang.
+                bosing va menyudan <strong>"Brauzerda ochish", (Chrome ilovasida ochish)</strong> yoki
+                <span className="mx-1 inline-flex items-center gap-1 whitespace-nowrap font-semibold">
+                    <ExternalLink size={16} className="text-blue-900"/> ...orqali ochish
+                </span> qatorini tanlang.
               </div>
             )}
           </div>
