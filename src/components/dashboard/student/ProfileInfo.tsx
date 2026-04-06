@@ -95,7 +95,7 @@ export default function ProfileInfo({ data, onEdit }: ProfileInfoProps) {
           {data.email && (
             <div className="flex items-center gap-2.5 text-sm text-gray-800">
               <Mail size={16} className="shrink-0 text-gray-800" strokeWidth={1.5} />
-              <span className="max-w-[200px] sm:max-w-xs" title={data.email}>
+              <span className="max-w-[200px] break-all sm:max-w-xs" title={data.email}>
                 {data.email}
               </span>
             </div>

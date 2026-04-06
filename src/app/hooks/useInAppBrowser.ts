@@ -13,46 +13,58 @@ export const useInAppBrowser = () => {
     const checkBrowser = () => {
       const ua = navigator.userAgent || navigator.vendor || (window as any).opera || '';
 
-      // 1. Kengaytirilgan In-App ro'yxati (Telegram, Instagram, Facebook, TikTok, va h.k.)
-      const inAppRegex = /Telegram|Instagram|FBAN|FBAV|FBIOS|Line|Viber|wv|WebView|AlohaBrowser|TikTok|Snapchat|WhatsApp|YaApp_iOS/i;
+      // 1. Kengaytirilgan In-App ro'yxati
+      const inAppRegex = /Telegram|Instagram|FBAN|FBAV|FBIOS|Line|Viber|wv|WebView|AlohaBrowser|TikTok|Snapchat|WhatsApp|YaApp_iOS|KAKAOTALK|Threads/i;
 
-      // 2. iOS qurilmalarini aniqlash (iPad Desktop rejimini ham o'z ichiga oladi)
+      // 2. iOS ni aniqlash
       const isIos = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
       setIsIosDevice(isIos);
 
-      // 3. Rasmiy brauzer signaturlari
-      const isSafari = /Safari/i.test(ua);
-      const hasVersion = /Version\//i.test(ua); // Haqiqiy Safari doim Version/X.X qatoriga ega bo'ladi
+      // Agar UA o'zini ochiqchasiga In-App deb tan olsa, darhol true qaytaramiz
+      if (inAppRegex.test(ua)) return true;
 
-      const isChromeIos = /CriOS/i.test(ua);
-      const isFirefoxIos = /FxiOS/i.test(ua);
-      const isEdgeIos = /EdgiOS/i.test(ua);
-      const isOperaIos = /OPiOS/i.test(ua);
-
-      // Bular foydalanuvchi o'rnatgan rasmiy to'laqonli brauzerlar
-      const isKnownOfficialBrowser = isChromeIos || isFirefoxIos || isEdgeIos || isOperaIos;
-
-      // 4. iOS uchun maxsus Mantiq
-      let isIosWebview = false;
-
-      if (isIos) {
-        if (!isSafari && !isKnownOfficialBrowser) {
-          // Holat 1: Safari so'zi umuman yo'q (Odatda sof WKWebView shunday bo'ladi)
-          isIosWebview = true;
-        } else if (isSafari && !hasVersion && !isKnownOfficialBrowser) {
-          // Holat 2: Safari so'zi bor, lekin Version qatori yo'q (Telegram, Instagram SFSafariViewController shunday yashirinadi)
-          isIosWebview = true;
-        }
-      }
-
-      // 5. Telegram Web App ob'ektlari uchun maxsus tekshiruv
+      // 3. Telegram o'ziga xos ob'ektlarini tekshirish
       const hasTelegramObj = typeof window !== 'undefined' && (
         typeof (window as any).TelegramWebview !== 'undefined' ||
         typeof (window as any).Telegram !== 'undefined'
       );
 
-      // Yakuniy xulosa
-      return inAppRegex.test(ua) || isIosWebview || hasTelegramObj;
+      if (hasTelegramObj) return true;
+
+      // 4. iOS uchun chuqurlashtirilgan tekshiruv (Senior Logic)
+      if (isIos) {
+        const isSafari = /Safari/i.test(ua);
+        const hasVersion = /Version\//i.test(ua);
+
+        // Rasmiy qo'shimcha brauzerlar
+        const isKnownOfficialBrowser = /CriOS|FxiOS|EdgiOS|OPiOS/i.test(ua);
+
+        // A holat: Oddiy WKWebView (Safar va Version so'zlari yo'q)
+        if (!isSafari && !isKnownOfficialBrowser) {
+          return true;
+        }
+
+        // B holat: Safari bor, lekin Version yo'q (Telegram ba'zan shu formatni ishlatadi)
+        if (isSafari && !hasVersion && !isKnownOfficialBrowser) {
+          return true;
+        }
+
+        // C holat: SFSafariViewController (Yashirin qotil)
+        // UA to'liq Safari bilan bir xil. Uni aniqlash uchun Notification API hiylasidan foydalanamiz.
+        // iOS 16.4+ dagi haqiqiy Safari Notification API'ni qo'llab-quvvatlaydi, lekin In-App brauzerlarda bu API bloklangan bo'ladi.
+        const isProbablySFSafari = isSafari && hasVersion && !isKnownOfficialBrowser;
+
+        if (isProbablySFSafari && typeof window !== 'undefined') {
+            const isModernIos = /OS 1[6-9]_\d/i.test(ua) || /OS [2-9]\d_\d/i.test(ua);
+
+            // Agar iOS yangi bo'lsa, va Notification ob'ekti yo'q bo'lsa -> Bu In-App brauzer!
+            if (isModernIos && !('Notification' in window)) {
+               return true;
+            }
+        }
+      }
+
+      return false;
     };
 
     setIsInApp(checkBrowser());

@@ -22,7 +22,7 @@ function LoginVerifyContent() {
       <div className="mb-8 text-center">
         <h2 className="text-2xl font-bold text-gray-900">Kirishni tasdiqlash</h2>
         <p className="mt-2 text-sm text-gray-700 text-left">
-          Kodni <b>{email}</b> manziliga yubordik.
+          Kodni <span className="break-all text-gray-900">{email}</span> manziliga yubordik.
           Eslatma: Kod ko'rinmasa, <strong>Gmail</strong> ilovasiga kirib ekranni pastga tortib yangilang.
         </p>
 

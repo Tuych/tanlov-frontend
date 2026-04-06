@@ -31,7 +31,7 @@ export default function RegisterSelectRolePage() {
   return (
     <div className="flex flex-col items-center justify-center p-4">
       <div className="w-full max-w-md text-center sm:w-[400px]">
-        <h1 className="mb-6 text-2xl font-bold text-gray-900">
+        <h1 className="mb-6 text-2xl font-medium text-gray-900">
           Qanday rol bilan ro'yxatdan o'tasiz?
         </h1>
 
