@@ -31,36 +31,22 @@ export const useInAppBrowser = () => {
 
       if (hasTelegramObj) return true;
 
-      // 4. iOS uchun chuqurlashtirilgan tekshiruv (Senior Logic)
+      // 4. iOS uchun xavfsiz va aniq tekshiruv
       if (isIos) {
         const isSafari = /Safari/i.test(ua);
         const hasVersion = /Version\//i.test(ua);
 
-        // Rasmiy qo'shimcha brauzerlar
+        // Rasmiy brauzerlar (Chrome, Firefox, Edge, Opera iOS dagi)
         const isKnownOfficialBrowser = /CriOS|FxiOS|EdgiOS|OPiOS/i.test(ua);
 
-        // A holat: Oddiy WKWebView (Safar va Version so'zlari yo'q)
+        // A holat: Oddiy WKWebView (Safari so'zi umuman yo'q - iOS Telegram va boshqa ko'plab ilovalar shuni ishlatadi)
         if (!isSafari && !isKnownOfficialBrowser) {
           return true;
         }
 
-        // B holat: Safari bor, lekin Version yo'q (Telegram ba'zan shu formatni ishlatadi)
+        // B holat: Safari so'zi bor, lekin Version yo'q
         if (isSafari && !hasVersion && !isKnownOfficialBrowser) {
           return true;
-        }
-
-        // C holat: SFSafariViewController (Yashirin qotil)
-        // UA to'liq Safari bilan bir xil. Uni aniqlash uchun Notification API hiylasidan foydalanamiz.
-        // iOS 16.4+ dagi haqiqiy Safari Notification API'ni qo'llab-quvvatlaydi, lekin In-App brauzerlarda bu API bloklangan bo'ladi.
-        const isProbablySFSafari = isSafari && hasVersion && !isKnownOfficialBrowser;
-
-        if (isProbablySFSafari && typeof window !== 'undefined') {
-            const isModernIos = /OS 1[6-9]_\d/i.test(ua) || /OS [2-9]\d_\d/i.test(ua);
-
-            // Agar iOS yangi bo'lsa, va Notification ob'ekti yo'q bo'lsa -> Bu In-App brauzer!
-            if (isModernIos && !('Notification' in window)) {
-               return true;
-            }
         }
       }
 
