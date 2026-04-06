@@ -4,11 +4,15 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
-
+import { ConfirmationModal } from '@/components/ui/ConfirmationModal';
 
 export default function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const pathname = usePathname();
+
+  // Modalni boshqarish uchun yangi state'lar
+  const [isLogoutModalOpen, setIsLogoutModalOpen] = useState(false);
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
 
   // User va Logout funksiyasini contextdan olamiz
   const { user, logout } = useAuth();
@@ -30,7 +34,19 @@ export default function Header() {
     }
   };
 
+  // Logout jarayonini xavfsiz va asinxron boshqarish
+  const handleConfirmLogout = async () => {
+    setIsLoggingOut(true);
+    try {
+      await logout();
+    } finally {
+      setIsLoggingOut(false);
+      setIsLogoutModalOpen(false);
+    }
+  };
+
   return (
+    <>
     <nav className="fixed top-0 z-50 w-full border-b border-gray-300 bg-white">
       <div className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
@@ -87,8 +103,8 @@ export default function Header() {
                 </Link>
 
                 <button
-                  onClick={logout}
-                  className="rounded-xl bg-red-100 px-5 py-2.5 font-semibold text-red-600 transition"
+                  onClick={() => setIsLogoutModalOpen(true)}
+                  className="rounded-xl bg-red-100 px-5 py-2.5 font-semibold text-red-600 transition hover:bg-red-200"
                 >
                   Chiqish
                 </button>
@@ -189,10 +205,10 @@ export default function Header() {
                     </Link>
                     <button
                       onClick={() => {
-                        logout();
                         setIsMobileMenuOpen(false);
+                        setIsLogoutModalOpen(true);
                       }}
-                      className="w-full rounded-xl bg-red-100 px-4 py-3 font-semibold text-red-600 transition-colors hover:bg-red-100"
+                      className="w-full rounded-xl bg-red-100 px-4 py-3 font-semibold text-red-600 transition-colors hover:bg-red-200"
                     >
                       Tizimdan chiqish
                     </button>
@@ -221,5 +237,19 @@ export default function Header() {
         </div>
       </div>
     </nav>
+    {/* Tizimdan chiqishni tasdiqlovchi Modal */}
+      <ConfirmationModal
+        isOpen={isLogoutModalOpen}
+        onClose={() => !isLoggingOut && setIsLogoutModalOpen(false)}
+        onConfirm={handleConfirmLogout}
+        title="Tizimdan chiqish"
+        message="Haqiqatan ham hisobingizdan chiqmoqchimisiz?"
+        confirmLabel="Chiqish"
+        cancelLabel="Bekor qilish"
+        variant="danger"
+        isLoading={isLoggingOut}
+      />
+
+    </>
   );
 }

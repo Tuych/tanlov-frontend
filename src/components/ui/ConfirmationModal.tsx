@@ -27,7 +27,7 @@ export const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="animate-in fade-in fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm duration-200">
+    <div className="animate-in fade-in fixed inset-0 z-[999] flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm duration-200">
       <div className="w-full max-w-md scale-100 transform overflow-hidden rounded-2xl bg-white shadow-xl transition-all">
         {/* Header */}
         <div className="flex items-start justify-between p-6 pb-0">

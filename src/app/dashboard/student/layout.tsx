@@ -9,12 +9,12 @@ function DashboardLayoutContent({ children }: { children: React.ReactNode }) {
   const { isSidebarOpen, toggleSidebar, closeSidebar } = useStudentDashboard();
 
   return (
-    <div className="flex items-start">
+    <div className="flex items-start -mt-8 lg:mt-0">
       {/* Sidebar - Context holati bo'yicha ochilib/yopiladi */}
       <Sidebar isOpen={isSidebarOpen} onClose={closeSidebar} />
 
       {/* Asosiy kontent konteyneri */}
-      <div className="flex min-h-screen w-full flex-1 flex-col transition-all duration-300">
+      <div className="flex w-full flex-1 flex-col transition-all duration-300">
         {/* --- MOBIL HEADER (MENYU TUGMASI) --- */}
         <header className="sticky top-0 z-30 flex items-center border-b border-gray-200 bg-white p-4 shadow-sm lg:hidden">
           <button
@@ -24,7 +24,7 @@ function DashboardLayoutContent({ children }: { children: React.ReactNode }) {
           >
             <Menu size={24} />
           </button>
-          <span className="ml-3 text-lg font-bold text-gray-800">Student profile</span>
+          <span className="ml-3 text-lg font-bold text-gray-800">Profile</span>
         </header>
 
         {/* Sahifa mazmuni */}
