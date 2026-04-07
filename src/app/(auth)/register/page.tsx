@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import React from 'react';
+import MobileAuthWarningModal from '@/components/modals/MobileAuthWarningModal';
 
 export default function RegisterSelectRolePage() {
   const roles = [
@@ -29,6 +30,8 @@ export default function RegisterSelectRolePage() {
   ];
 
   return (
+  <>
+    <MobileAuthWarningModal />
     <div className="flex flex-col items-center justify-center p-4">
       <div className="w-full max-w-md text-center sm:w-[400px]">
         <h1 className="mb-6 text-2xl font-medium text-gray-900">
@@ -57,5 +60,6 @@ export default function RegisterSelectRolePage() {
         </p>
       </div>
     </div>
+  </>
   );
 }
