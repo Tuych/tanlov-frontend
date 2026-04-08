@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { Input } from '@/components/ui/Input';
 import AlertMessage from '@/components/ui/AlertMessage';
 import { useLogin } from './hooks/useLogin';
-import MobileAuthWarningModal from '@/components/modals/MobileAuthWarningModal';
 
 export default function LoginPage() {
   const { email, setEmail, handleSubmit, loading, error, criticalError, handleRetry } = useLogin();
@@ -23,8 +22,6 @@ export default function LoginPage() {
   }
 
   return (
-    <>
-      <MobileAuthWarningModal />
     <div className="flex items-center justify-center p-4">
       <div className="w-full max-w-md rounded-3xl border border-gray-100 bg-white p-8 shadow-xl">
         <div className="mb-8 text-center">
@@ -69,6 +66,5 @@ export default function LoginPage() {
         </div>
       </div>
     </div>
-    </>
   );
 }

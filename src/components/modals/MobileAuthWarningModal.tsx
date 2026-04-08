@@ -59,7 +59,9 @@ export default function MobileAuthWarningModal() {
         {/* Asosiy muammo va yechim */}
         <p className="mb-4 text-sm leading-relaxed text-gray-600">
           Agar saytimizga <strong>Telegram</strong> yoki <strong>Instagram</strong> orqali kirgan bo'lsangiz,
-          Platformamizdan xavfsiz foydalanish va
+          Platformamizdan
+          <span className="text-blue-600"> Qulay</span> va
+          <span className="text-blue-600"> Xavfsiz </span> foydalanish,
           <span className="text-blue-600"> Ro'yxatdan o'tish</span> yoki
           <span className="text-blue-600"> Kirish</span> da xatoliklar bo'lmasligi uchun saytni to'laqonli
           brauzer (<strong>Google, Safari</strong>) da ochishingizni so'raymiz.
