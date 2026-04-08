@@ -25,7 +25,7 @@ function VerifyContent() {
           <div className="mb-8 text-center">
             <h2 className="text-2xl font-bold text-slate-800">Emailni tasdiqlash</h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-800 text-left">
-              Kodni <span className="break-all text-gray-900 font-medium">{email}</span> manziliga yubordik.
+              Kodni <span className="break-all text-gray-900 font-bold">{email}</span> manziliga yubordik.
               Eslatma: Kod ko'rinmasa, <strong>Gmail</strong> ilovasiga kirib ekranni pastga tortib yangilang.
             </p>
           </div>

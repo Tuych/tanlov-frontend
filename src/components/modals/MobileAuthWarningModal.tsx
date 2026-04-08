@@ -1,34 +1,41 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { X, AlertCircle, Compass, MoreHorizontal, ExternalLink, MoreVertical, Smile } from 'lucide-react';
+import { X, AlertCircle, Copy, Check } from 'lucide-react';
 import { useIsMobile } from '@/app/hooks/useIsMobile';
 
 export default function MobileAuthWarningModal() {
   const isMobile = useIsMobile();
   const [isVisible, setIsVisible] = useState(false);
-  const [isIos, setIsIos] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    // 1. iOS qurilmani aniqlash (iPhone, iPad, iPod)
-    const userAgent = typeof window !== 'undefined' ? navigator.userAgent : '';
-    setIsIos(/iPhone|iPad|iPod/i.test(userAgent));
-
-    // 2. Barcha sahifalar uchun bitta umumiy xotira kaliti
     const storageKey = 'mobileAuthWarningDismissed';
     const isDismissed = sessionStorage.getItem(storageKey);
 
-    // Agar foydalanuvchi mobil qurilmada bo'lsa va modal umuman yopilmagan bo'lsa
     if (isMobile && !isDismissed) {
       setIsVisible(true);
     }
   }, [isMobile]);
 
   const handleClose = () => {
-    // Yopilganda tizim xotirasiga yozib qo'yamiz, shunda boshqa sahifaga o'tganda ham chiqmaydi
-    const storageKey = 'mobileAuthWarningDismissed';
-    sessionStorage.setItem(storageKey, 'true');
+    sessionStorage.setItem('mobileAuthWarningDismissed', 'true');
     setIsVisible(false);
+  };
+
+  const handleCopyUrl = async () => {
+    try {
+      // Joriy turgan sahifa manzilini nusxalash
+      await navigator.clipboard.writeText(window.location.href);
+      setCopied(true);
+
+      // 3 soniyadan keyin "Nusxalandi" yozuvini qayta tiklash
+      setTimeout(() => {
+        setCopied(false);
+      }, 3000);
+    } catch (err) {
+      console.error('Nusxalashda xatolik yuz berdi:', err);
+    }
   };
 
   if (!isVisible) return null;
@@ -56,54 +63,59 @@ export default function MobileAuthWarningModal() {
           </h3>
         </div>
 
-        {/* Asosiy muammo va yechim */}
-        <p className="mb-4 text-sm leading-relaxed text-gray-600">
-          Agar saytimizga <strong>Telegram</strong> yoki <strong>Instagram</strong> orqali kirgan bo'lsangiz,
-          Platformamizdan
-          <span className="text-blue-600"> Qulay</span> va
-          <span className="text-blue-600"> Xavfsiz </span> foydalanish,
-          <span className="text-blue-600"> Ro'yxatdan o'tish</span> yoki
-          <span className="text-blue-600"> Kirish</span> da xatoliklar bo'lmasligi uchun saytni to'laqonli
-          brauzer (<strong>Google, Safari</strong>) da ochishingizni so'raymiz.
+        {/* Asosiy muammo */}
+        <p className="mb-4 text-sm leading-relaxed text-slate-800">
+          Agar saytimizga <strong>Telegram</strong> yoki <strong>Instagram</strong> orqali kirgan bo'lsangiz, platformadan
+          <span className="text-blue-600 font-medium"> Qulay</span> va
+          <span className="text-blue-600 font-medium"> Xavfsiz </span> foydalanish, shuningdek
+          <span className="text-blue-600 font-medium"> Ro'yxatdan o'tish</span> yoki
+          <span className="text-blue-600 font-medium"> Kirish</span> jarayonida xatoliklar bo'lmasligi uchun
+           <strong> tanlov.app </strong> ni to'laqonli
+          brauzerda (<strong>Google yoki Safari</strong>)da ochishingizni so'raymiz.
         </p>
 
-        {/* OS bo'yicha dinamik yo'riqnoma */}
-        <div className="mb-6 rounded-2xl bg-blue-50/60 p-4 border border-blue-100/50">
-          {isIos ? (
-            <p className="text-sm leading-relaxed text-gray-700">
-              Buning uchun ekranning o'ng burchagidagi
-              <Compass size={16} className="inline text-blue-600 mx-1 mb-0.5" />
-              belgini yoki yuqoridagi
-              <span className="mx-1.5 inline-flex items-center justify-center rounded-md bg-white p-1 shadow-sm border border-gray-200">
-                <MoreHorizontal size={14} className="text-blue-600" />
-              </span>
-              tugmani bosib, <strong>"Safari'da ochish"</strong> ni tanlang.
-            </p>
-          ) : (
-            <p className="text-sm leading-relaxed text-gray-700">
-              Buning uchun ekranning yuqori o'ng burchagidagi
-              <span className="mx-1.5 inline-flex items-center justify-center rounded-md bg-white p-1 shadow-sm border border-gray-200">
-                <MoreVertical size={14} className="text-blue-600" />
-              </span>
-              tugmani bosib, menyudan <strong>"Brauzerda ochish"</strong> yoki
-                <span className="mx-1 inline-flex items-center gap-1 whitespace-nowrap font-semibold">
-                    <ExternalLink size={16} className="text-blue-900"/> ...orqali ochish
-                </span> qatorini tanlang.
-            </p>
-          )}
+        {/* Yechim va Nusxalash tugmasi */}
+        <div className="mb-6 rounded-2xl bg-blue-50/60 p-4 border border-blue-100/50 text-center">
+          <p className="text-[14px] leading-relaxed text-slate-800 mb-4 text-left">
+            Shunchaki pastdagi tugma orqali sahifa havolasini nusxalab oling. So'ngra bu yerdan chiqib, o'zingizga qulay
+            brauzerga(google yoki safariga) kiring va havolani joylang.
+            Nusxa olib joylash sizga tushunarsiz bulsa shunchaki  Google yoki Safariga tanlov app deb yozing va tanlov.app saytga kiring.
+            Shundan sung hamma narsa ideal ishlashni boshlaydi!
+          </p>
+
+          <button
+            onClick={handleCopyUrl}
+            className={`w-full flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-medium transition-all duration-200 ${
+              copied
+                ? 'bg-green-500 text-white shadow-md'
+                : 'bg-blue-600 text-white shadow-md hover:bg-blue-700 hover:shadow-lg'
+            }`}
+          >
+            {copied ? (
+              <>
+                <Check size={18} />
+                Nusxalandi!
+              </>
+            ) : (
+              <>
+                <Copy size={18} />
+                Havolani nusxalash
+              </>
+            )}
+          </button>
         </div>
 
         {/* Samimiy uzr so'rash qismi (Inline smaylik bilan) */}
-        <div className="mt-2 rounded-xl bg-gray-50 p-3 text-center border border-gray-100">
-          <p className="text-[13px] font-medium leading-relaxed text-gray-600">
+        <div className="mt-2 rounded-xl p-3 text-center border border-gray-100">
+          <p className="text-[13px] font-medium leading-relaxed text-slate-800">
             Agar asosiy brauzerga o'tganingizda bu oyna yana ochilsa, shunchaki oynani yopib davom eting.
-            Biz 2 marta ochilish muammosini hali to'liq hal qila olmadik 😅🛠️
+            Biz ikki marta ochilish muammosini hali to'liq hal qila olmadik 😅🛠️
           </p>
         </div>
 
         {/* Qo'shimcha eslatma */}
-        <p className="mt-4 text-center text-[13px] font-medium text-gray-800">
-          Agar shundoq ham Google yoki Safari'da bo'lsangiz, shunchaki oynani yoping.
+        <p className="mt-4 text-center text-[13px] font-medium text-slate-800">
+          Agar shundoq ham Chrome yoki Safari'da bo'lsangiz, shunchaki oynani yoping.
         </p>
 
       </div>
