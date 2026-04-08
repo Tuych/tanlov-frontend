@@ -1,50 +1,31 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { X, AlertCircle, Compass, MoreHorizontal, ExternalLink, MoreVertical } from 'lucide-react';
+import { X, AlertCircle, Compass, MoreHorizontal, ExternalLink, MoreVertical, Smile } from 'lucide-react';
+import { useIsMobile } from '@/app/hooks/useIsMobile';
 
 export default function MobileAuthWarningModal() {
+  const isMobile = useIsMobile();
   const [isVisible, setIsVisible] = useState(false);
   const [isIos, setIsIos] = useState(false);
 
   useEffect(() => {
+    // 1. iOS qurilmani aniqlash (iPhone, iPad, iPod)
     const userAgent = typeof window !== 'undefined' ? navigator.userAgent : '';
-    const iosCheck = /iPhone|iPad|iPod/i.test(userAgent);
-    setIsIos(iosCheck);
+    setIsIos(/iPhone|iPad|iPod/i.test(userAgent));
 
-    // 1. IN-APP BRAUZERNI ANIQLASH (Eng asosiy qism)
-    const checkIsInAppBrowser = () => {
-      // Android WebView va mashhur dasturlarning (Instagram, Facebook, TikTok) kalit so'zlari
-      const inAppKeywords = /Instagram|FBAV|FBAN|Line|MicroMessenger|Telegram|Snapchat|TikTok|wv/i;
-      let isInApp = inAppKeywords.test(userAgent);
-
-      // iOS uchun maxsus qo'shimcha tekshiruv (iOS Telegram ba'zan o'zini yashiradi)
-      if (iosCheck) {
-        // Haqiqiy Safari, Chrome yoki Firefox o'zini UA (User-Agent) da aniq yozadi
-        const isNativeBrowser = /Safari|CriOS|FxiOS|EdgiOS|OPiOS/i.test(userAgent);
-
-        // Agar iOS bo'lsa-yu, lekin Safari yoki Chrome bo'lmasa, demak u 100% ichki brauzer (WebView)
-        if (!isNativeBrowser) {
-          isInApp = true;
-        }
-      }
-
-      return isInApp;
-    };
-
-    const isInsideApp = checkIsInAppBrowser();
-
-    // 2. Xotirani tekshirish
+    // 2. Barcha sahifalar uchun bitta umumiy xotira kaliti
     const storageKey = 'mobileAuthWarningDismissed';
     const isDismissed = sessionStorage.getItem(storageKey);
 
-    // Diqqat: Endi faqat isInsideApp (Telegram/Instagram) bo'lsagina modal chiqadi!
-    if (isInsideApp && !isDismissed) {
+    // Agar foydalanuvchi mobil qurilmada bo'lsa va modal umuman yopilmagan bo'lsa
+    if (isMobile && !isDismissed) {
       setIsVisible(true);
     }
-  }, []);
+  }, [isMobile]);
 
   const handleClose = () => {
+    // Yopilganda tizim xotirasiga yozib qo'yamiz, shunda boshqa sahifaga o'tganda ham chiqmaydi
     const storageKey = 'mobileAuthWarningDismissed';
     sessionStorage.setItem(storageKey, 'true');
     setIsVisible(false);
@@ -80,11 +61,10 @@ export default function MobileAuthWarningModal() {
           Agar saytimizga <strong>Telegram</strong> yoki <strong>Instagram</strong> orqali kirgan bo'lsangiz,
           Platformamizdan
           <span className="text-blue-600"> Qulay</span> va
-          <span className="text-blue-600"> Xavfsiz </span> foydalanish,
+          <span className="text-blue-600">Xavfsiz </span> foydalanish,
           <span className="text-blue-600"> Ro'yxatdan o'tish</span> yoki
           <span className="text-blue-600"> Kirish</span> da xatoliklar bo'lmasligi uchun saytni to'laqonli
           brauzer (<strong>Google, Safari</strong>) da ochishingizni so'raymiz.
-
         </p>
 
         {/* OS bo'yicha dinamik yo'riqnoma */}
@@ -113,9 +93,16 @@ export default function MobileAuthWarningModal() {
           )}
         </div>
 
+        {/* Samimiy uzr so'rash qismi (Inline smaylik bilan) */}
+        <div className="mt-2 rounded-xl bg-gray-50 p-3 text-center border border-gray-100">
+          <p className="text-[13px] font-medium leading-relaxed text-gray-600">
+            Agar asosiy brauzerga o'tganingizda bu oyna yana ochilsa, shunchaki oynani yopib davom eting. Biz 2 marta ochilish muammosini hali to'liq hal qila olmadik <Smile size={16} className="inline-block align-text-bottom text-yellow-500 ml-0.5" />
+          </p>
+        </div>
+
         {/* Qo'shimcha eslatma */}
         <p className="mt-4 text-center text-[13px] font-medium text-gray-800">
-          Ushbu oyna Chrome yoki Safari brauzerlarida ko'rinmaydi.
+          Agar shundoq ham Google yoki Safari'da bo'lsangiz, shunchaki oynani yoping.
         </p>
 
       </div>
