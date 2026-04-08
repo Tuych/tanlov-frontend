@@ -61,7 +61,7 @@ export default function MobileAuthWarningModal() {
           Agar saytimizga <strong>Telegram</strong> yoki <strong>Instagram</strong> orqali kirgan bo'lsangiz,
           Platformamizdan
           <span className="text-blue-600"> Qulay</span> va
-          <span className="text-blue-600">Xavfsiz </span> foydalanish,
+          <span className="text-blue-600"> Xavfsiz </span> foydalanish,
           <span className="text-blue-600"> Ro'yxatdan o'tish</span> yoki
           <span className="text-blue-600"> Kirish</span> da xatoliklar bo'lmasligi uchun saytni to'laqonli
           brauzer (<strong>Google, Safari</strong>) da ochishingizni so'raymiz.
@@ -96,7 +96,8 @@ export default function MobileAuthWarningModal() {
         {/* Samimiy uzr so'rash qismi (Inline smaylik bilan) */}
         <div className="mt-2 rounded-xl bg-gray-50 p-3 text-center border border-gray-100">
           <p className="text-[13px] font-medium leading-relaxed text-gray-600">
-            Agar asosiy brauzerga o'tganingizda bu oyna yana ochilsa, shunchaki oynani yopib davom eting. Biz 2 marta ochilish muammosini hali to'liq hal qila olmadik <Smile size={16} className="inline-block align-text-bottom text-yellow-500 ml-0.5" />
+            Agar asosiy brauzerga o'tganingizda bu oyna yana ochilsa, shunchaki oynani yopib davom eting. Biz 2 marta
+             ochilish muammosini hali to'liq hal qila olmadik 😅🛠️ />
           </p>
         </div>
 
