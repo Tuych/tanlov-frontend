@@ -96,8 +96,8 @@ export default function MobileAuthWarningModal() {
         {/* Samimiy uzr so'rash qismi (Inline smaylik bilan) */}
         <div className="mt-2 rounded-xl bg-gray-50 p-3 text-center border border-gray-100">
           <p className="text-[13px] font-medium leading-relaxed text-gray-600">
-            Agar asosiy brauzerga o'tganingizda bu oyna yana ochilsa, shunchaki oynani yopib davom eting. Biz 2 marta
-             ochilish muammosini hali to'liq hal qila olmadik 😅🛠️ />
+            Agar asosiy brauzerga o'tganingizda bu oyna yana ochilsa, shunchaki oynani yopib davom eting.
+            Biz 2 marta ochilish muammosini hali to'liq hal qila olmadik 😅🛠️
           </p>
         </div>
 
