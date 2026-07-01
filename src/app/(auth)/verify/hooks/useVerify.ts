@@ -47,19 +47,19 @@ export const useVerify = () => {
 
       switch (response.role) {
         case 'TEACHER':
-          router.push('/dashboard/teacher');
+          window.location.href = '/dashboard/teacher';
           break;
         case 'CENTER':
-          router.push('/dashboard/center');
+          window.location.href = '/dashboard/center';
           break;
         case 'STUDENT':
-          router.push('/dashboard/student');
+          window.location.href = '/dashboard/student';
           break;
         case 'ADMIN':
-          router.push('/dashboard/admin');
+          window.location.href = '/dashboard/admin';
           break;
         default:
-          router.push('/');
+          window.location.href = '/';
       }
     } catch (err: any) {
       if (isAxiosError(err) && err.response) {
