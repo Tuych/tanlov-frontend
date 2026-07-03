@@ -18,7 +18,7 @@ export default function Home() {
         <div className="mb-12 text-center">
           {/* SEO uchun H1 tegi va Minimalist dizayn */}
           <h1 className="mx-auto mb-10 max-w-3xl text-xl font-medium text-gray-800 sm:text-2xl md:text-3xl md:leading-relaxed">
-            O'zbekistondagi eng yaxshi kurs, o'qituvchi va markazlarni toping
+            Kurslarni qidiring, solishtiring va tanlang
           </h1>
 
           <div className="mx-auto w-full max-w-4xl flex justify-center">

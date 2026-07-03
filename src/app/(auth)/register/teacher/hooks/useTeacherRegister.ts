@@ -9,7 +9,6 @@ import { validators } from '@/utils/validators';
 interface FieldErrors {
   full_name?: string;
   email?: string;
-  phone?: string;
   title?: string;
 }
 
@@ -28,7 +27,6 @@ export const useTeacherRegister = () => {
   const [formData, setFormData] = useState({
     full_name: '',
     email: '',
-    phone: '',
     title: '',
   });
 
@@ -63,12 +61,6 @@ export const useTeacherRegister = () => {
       errors.email = "Frontend Tekshiruvi: Noto'g'ri format.";
     }
 
-    if (!validators.required(formData.phone) || formData.phone === '+998') {
-      errors.phone = 'Frontend Tekshiruvi: Telefon raqam kiritilishi shart.';
-    } else if (!validators.phone(formData.phone)) {
-      errors.phone = "Frontend Tekshiruvi: Telefon raqam noto'g'ri formatda. Namuna: +998901234567";
-    }
-
     if (!validators.required(formData.title)) {
       errors.title = 'Frontend Tekshiruvi: Mutaxassislik kiritilishi shart.';
     } else if (validators.hasHtml(formData.title)) {
@@ -100,7 +92,6 @@ export const useTeacherRegister = () => {
       await authService.registerTeacher({
         full_name: formData.full_name,
         email: formData.email,
-        phone: formData.phone.replace(/\s/g, ''),
         title: formData.title,
       });
 
@@ -133,7 +124,6 @@ export const useTeacherRegister = () => {
             const errors: FieldErrors = {};
 
             if (data.email) errors.email = Array.isArray(data.email) ? data.email[0] : data.email;
-            if (data.phone) errors.phone = Array.isArray(data.phone) ? data.phone[0] : data.phone;
             if ((data as any).full_name)
               errors.full_name = Array.isArray((data as any).full_name)
                 ? (data as any).full_name[0]

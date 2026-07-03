@@ -54,7 +54,6 @@ export interface TeacherPublicCourse {
   id: number;
   title: string;
   slug: string;
-  short_description: string;
   image: string | null;
   price: string | number | null;
   view_count: number;

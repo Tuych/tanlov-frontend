@@ -16,7 +16,6 @@ export const useCenterRegister = () => {
     name: '',
     email: '',
     phone: '',
-    address: '',
     center_type: 'education_center',
   });
 
@@ -52,14 +51,6 @@ export const useCenterRegister = () => {
       newErrors.phone = 'Telefon raqam kiritilishi shart.';
     } else if (!validators.phone(formData.phone)) {
       newErrors.phone = "Frontend Tekshiruvi: Telefon raqam noto'g'ri formatda.Raqam formati: +998991234567";
-    }
-
-    if (!validators.required(formData.address)) {
-      newErrors.address = 'Manzil kiritilishi shart.';
-    } else if (validators.hasHtml(formData.address)) {
-      newErrors.address = 'Frontend Tekshiruvi: HTML teglar ishlatish mumkin emas.';
-    } else if (!validators.maxLength(formData.address, 500)) {
-      newErrors.address = 'Frontend Tekshiruvi: Manzil 500 belgidan oshmasligi kerak.';
     }
 
     setErrors(newErrors);
@@ -107,7 +98,6 @@ export const useCenterRegister = () => {
           if (data.name?.length) newErrors.name = data.name[0];
           if (data.email?.length) newErrors.email = data.email[0];
           if (data.phone?.length) newErrors.phone = data.phone[0];
-          if (data.address?.length) newErrors.address = data.address[0];
           if (data.center_type?.length) newErrors.center_type = data.center_type[0];
 
           if (data.detail) newErrors.general = data.detail;

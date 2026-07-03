@@ -15,20 +15,61 @@ const poppins = Poppins({
 });
 
 
-export const metadata: Metadata = {
-  metadataBase: new URL('https://tanlov.app'),
+const SITE_URL = 'https://tanlov.app';
 
-  title: 'tanlov.app - o\'zingizga kerakli kurslarni toping',
-  description: 'O\'zbekistondagi eng yaxshi o\'quv kurslari, o\'qituvchilar va o\'quv markazlarini toping, solishtiring va tanlang.',
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+
+  applicationName: 'tanlov.app',
+  title: {
+    default: 'tanlov.app - o\'zingizga kerakli kurslarni toping',
+    template: '%s - tanlov.app',
+  },
+  description: 'Kerakli o\'quv kurslari, o\'qituvchilar va o\'quv markazlarini toping, solishtiring va tanlang.',
   keywords: ['kurslar', 'repetitorlar', 'o\'quv markazlari', 'ta\'lim', 'IT kurslar', 'ingliz tili', 'tanlov'],
   openGraph: {
     title: 'tanlov.app - o\'zingizga kerakli kurslarni toping',
-    description: "O\'zbekistondagi eng yaxshi o\'quv kurslari, o\'qituvchilar va o\'quv markazlarini toping, solishtiring va tanlang.",
-    url: 'https://tanlov.app',
+    description: "Kerakli o\'quv kurslari, o\'qituvchilar va o\'quv markazlarini toping, solishtiring va tanlang.",
+    url: SITE_URL,
     siteName: 'tanlov.app',
     locale: 'uz_UZ',
     type: 'website',
   },
+};
+
+/**
+ * Google saytni bitta brend (WebSite + Organization) sifatida tanishi uchun
+ * structured data. Bu sitelinks (asosiy natija ostidagi ichki sahifalar)
+ * chiqish ehtimolini oshiradi.
+ */
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      name: 'tanlov.app',
+      url: SITE_URL,
+      logo: `${SITE_URL}/icon.svg`,
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: 'tanlov.app',
+      alternateName: 'Tanlov',
+      inLanguage: 'uz',
+      publisher: { '@id': `${SITE_URL}/#organization` },
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: {
+          '@type': 'EntryPoint',
+          urlTemplate: `${SITE_URL}/search?q={search_term_string}`,
+        },
+        'query-input': 'required name=search_term_string',
+      },
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -41,6 +82,11 @@ export default function RootLayout({
       <body
         className={`${poppins.className} flex min-h-screen flex-col overflow-x-hidden bg-white pt-24 text-gray-800`}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+
         {/* AuthProvider butun ilovani o'rab turadi */}
         <AuthProvider>
         <MobileAuthWarningModal />

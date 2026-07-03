@@ -98,21 +98,6 @@ export default function CenterRegisterPage() {
               )}
             </div>
 
-            <div className="flex flex-col gap-1">
-              <Input
-                label="Manzil"
-                name="address"
-                required
-                placeholder="Toshkent sh, Chilonzor..."
-                value={formData.address}
-                onChange={handleChange}
-                disabled={loading}
-              />
-              {errors.address && (
-                <span className="px-1 text-xs font-medium text-red-500">{errors.address}</span>
-              )}
-            </div>
-
             <button
               type="submit"
               disabled={loading}

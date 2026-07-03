@@ -30,7 +30,6 @@ export interface RegisterTeacherRequest {
   email: string;
   full_name: string;
   title: string;
-  phone: string;
 }
 
 export interface ApiErrorResponse {
@@ -45,7 +44,6 @@ export interface RegisterCenterRequest {
   email: string;
   name: string;
   phone: string;
-  address: string;
   center_type: 'education_center' | 'private_school' | 'university';
 }
 
@@ -54,7 +52,6 @@ export interface ApiErrorResponse {
   email?: string[];
   phone?: string[];
   name?: string[];
-  address?: string[];
   center_type?: string[];
   otp?: string;
   code?: string;

@@ -66,23 +66,6 @@ export default function TeacherRegisterPage() {
 
           <div>
             <Input
-              label="Telefon raqam"
-              type="tel"
-              name="phone"
-              required
-              placeholder="+998 90 123 45 67"
-              value={formData.phone}
-              onChange={handleChange}
-              disabled={loading}
-              helperText="Format: +998..."
-            />
-            {fieldErrors.phone && (
-              <p className="mt-1 text-xs font-medium text-red-500">{fieldErrors.phone}</p>
-            )}
-          </div>
-
-          <div>
-            <Input
               label="Mutaxassislik (Title)"
               name="title"
               required

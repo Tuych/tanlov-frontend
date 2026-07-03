@@ -2,8 +2,11 @@ import type { Metadata } from 'next';
 import ContactCards from './components/ContactCards';
 
 export const metadata: Metadata = {
-  title: "Aloqa - tanlov.app",
+  title: "Aloqa",
   description: "Sayt ishlashida muammo aniqlagan bo'lsangiz yoki takliflaringiz bo'lsa, biz bilan bog'laning.",
+  alternates: {
+    canonical: '/contact',
+  },
 };
 
 export default function ContactPage() {

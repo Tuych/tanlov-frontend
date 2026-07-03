@@ -17,7 +17,6 @@ export interface CourseDetailResponse {
   id: number;
   slug: string;
   title: string;
-  short_description: string;
   description: string;
   price: number | null;
   language: string[];
