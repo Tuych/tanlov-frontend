@@ -27,6 +27,10 @@ export function useCourseLogic() {
 
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
 
+  // Ko'rish bir sahifa tashrifida faqat bir marta qayd etilishi uchun
+  // (fetchCourseData retry yoki qayta chaqiruvlarida takrorlanmaydi)
+  const viewTrackedRef = useRef<string | null>(null);
+
   const closeAuthModal = () => setIsAuthModalOpen(false);
   const openAuthModal = () => setIsAuthModalOpen(true);
 
@@ -150,6 +154,20 @@ export function useCourseLogic() {
       setError(null);
       const data = await courseDetailService.getCourseDetail(courseSlug);
       setCourse(data);
+
+      if (viewTrackedRef.current !== courseSlug) {
+        viewTrackedRef.current = courseSlug;
+        // Fire-and-forget: hisoblagich ishlamasa ham sahifa ochilishiga xalaqit bermaydi.
+        // Backend hisoblagan bo'lsa, ekrandagi sonni sahifa yangilanmasdan +1 qilamiz
+        courseDetailService
+          .trackView(data.id)
+          .then((res) => {
+            if (res.counted) {
+              setCourse((prev) => (prev ? { ...prev, view_count: prev.view_count + 1 } : prev));
+            }
+          })
+          .catch(() => {});
+      }
     } catch (err: unknown) {
       const errorResponse = (err as any).response;
       const status = errorResponse?.status;

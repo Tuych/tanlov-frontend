@@ -9,6 +9,14 @@ export const courseDetailService = {
     return response.data;
   },
 
+  // Ko'rishni qayd etish GET dan ataylab ajratilgan: SEO metadata fetch,
+  // Link prefetch va botlarning GET so'rovlari view_count ni oshirmasligi kerak.
+  // "counted" — backend haqiqatan hisobladimi (spam-himoya bloklamagan bo'lsa true)
+  trackView: async (courseId: number): Promise<{ counted: boolean }> => {
+    const response = await api.post<{ counted: boolean }>(`/courses/${courseId}/view/`);
+    return response.data;
+  },
+
   toggleLike: async (courseId: number): Promise<{ is_liked: boolean; like_count: number }> => {
     const response = await api.post(`/courses/${courseId}/like/`, {}, {
       preventRedirect: true,

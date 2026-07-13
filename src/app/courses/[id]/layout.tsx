@@ -12,9 +12,9 @@ interface CourseSeoData {
 
 /**
  * Google har bir kursni o'z nomi va tavsifi bilan indekslashi uchun
- * dinamik metadata. Fetch 1 soatga keshlanadi (revalidate) — bu backenddagi
- * view_count spam-himoyasi (1 soat) bilan mos tushadi va serverga
- * ortiqcha yuk tushirmaydi.
+ * dinamik metadata. Fetch 1 soatga keshlanadi (revalidate) — serverga
+ * ortiqcha yuk tushirmaydi. Bu GET so'rov view_count ga ta'sir qilmaydi:
+ * ko'rishlar faqat brauzerdagi POST /courses/{id}/view/ orqali hisoblanadi.
  */
 export async function generateMetadata({
   params,

@@ -22,14 +22,14 @@ export const metadata: Metadata = {
 
   applicationName: 'tanlov.app',
   title: {
-    default: 'tanlov.app - o\'zingizga kerakli kurslarni toping',
+    default: 'tanlov.app - kerakli kurslarni oson toping',
     template: '%s - tanlov.app',
   },
-  description: 'Kerakli o\'quv kurslari, o\'qituvchilar va o\'quv markazlarini toping, solishtiring va tanlang.',
-  keywords: ['kurslar', 'repetitorlar', 'o\'quv markazlari', 'ta\'lim', 'IT kurslar', 'ingliz tili', 'tanlov'],
+  description: 'O\'quv kurslari, o\'qituvchilar, o\'quv markazlari va Unversitetlarni toping, solishtiring va tanlang.',
+  keywords: ['kurslar', 'repetitorlar', 'o\'quv markazlari', 'Unversitetlar', 'ta\'lim', 'IT kurslar', 'ingliz tili', 'tanlov'],
   openGraph: {
-    title: 'tanlov.app - o\'zingizga kerakli kurslarni toping',
-    description: "Kerakli o\'quv kurslari, o\'qituvchilar va o\'quv markazlarini toping, solishtiring va tanlang.",
+    title: 'tanlov.app - kerakli kurslarni oson toping',
+    description: "O\'quv kurslari, o\'qituvchilar, o\'quv markazlari, va Unversitetlarni toping, solishtiring va tanlang.",
     url: SITE_URL,
     siteName: 'tanlov.app',
     locale: 'uz_UZ',
