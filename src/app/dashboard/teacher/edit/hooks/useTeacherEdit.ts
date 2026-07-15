@@ -162,7 +162,8 @@ export const useTeacherEdit = () => {
     }
 
     if (formData.telegram && !validators.telegram(formData.telegram))
-      newErrors.telegram = "Frontend tekshiruvi:Noto'g'ri format (@username yoki t.me/link)";
+      newErrors.telegram =
+        "Frontend tekshiruvi:Noto'g'ri format. Namuna: @username yoki t.me/+kanalKodi";
     if (formData.instagram && !validators.instagram(formData.instagram))
       newErrors.instagram = "Frontend tekshiruvi:Noto'g'ri Instagram username";
     if (formData.linkedin && !validators.linkedin(formData.linkedin))

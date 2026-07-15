@@ -166,7 +166,8 @@ export const useEditCenterProfile = () => {
     if (!validators.phone(phone))
       newFrontendErrors.phone = "Frontend: Noto'g'ri telefon raqam (+998 99 123 45 67).";
     if (!validators.telegram(telegram))
-      newFrontendErrors.telegram = "Frontend: Noto'g'ri Telegram havola.";
+      newFrontendErrors.telegram =
+        "Frontend: Noto'g'ri Telegram havola. Namuna: @username yoki t.me/+kanalKodi";
     if (!validators.instagram(instagram))
       newFrontendErrors.instagram = "Frontend: Noto'g'ri Instagram havola.";
     if (!validators.whatsapp(whatsapp))

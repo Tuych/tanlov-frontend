@@ -267,7 +267,8 @@ export const useCourseForm = ({ role }: UseCourseFormProps) => {
       if (phone && !validators.phone(phone))
         newErrors.phone = "Frontend tekshiruvi:Noto'g'ri telefon raqam (+998...)";
       if (telegram && !validators.telegram(telegram))
-        newErrors.telegram = "Frontend tekshiruvi:Noto'g'ri Telegram havola yoki username";
+        newErrors.telegram =
+          "Frontend tekshiruvi:Noto'g'ri Telegram havola. Namuna: @username yoki t.me/+kanalKodi";
       if (instagram && !validators.instagram(instagram))
         newErrors.instagram = "Frontend tekshiruvi:Noto'g'ri Instagram havola";
       if (whatsapp && !validators.whatsapp(whatsapp))

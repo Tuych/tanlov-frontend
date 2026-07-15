@@ -42,14 +42,21 @@ export const validators = {
   telegram: (value: string) => {
     if (!value) return true;
 
+    // Backend (ContactNormalizer.normalize_telegram) bilan bir xil tozalash:
+    // sxema, www, t.me domenini, chetki slash va boshidagi @ ni olib tashlaymiz.
+    // '+' belgisiga tegmaymiz - u yopiq kanal havolasining qismi.
     const cleanVal = value
-      .replace(/(https?:\/\/)?(t\.me\/)/, '')
-      .replace('@', '')
-      .replace(/\s/g, '');
+      .trim()
+      .replace(/^(https?:\/\/)?(www\.)?(t\.me\/|telegram\.me\/)?/i, '')
+      .replace(/^\/+|\/+$/g, '')
+      .replace(/^@/, '');
 
-    if (cleanVal.includes('.')) return false;
+    // Yopiq kanal taklif havolasi: t.me/+HASH yoki t.me/joinchat/HASH
+    // (Backend: ContactValidator.telegram bilan bir xil qoida)
+    if (/^(\+|joinchat\/)[A-Za-z0-9_-]{5,64}$/.test(cleanVal)) return true;
 
-    return cleanVal.length >= 5 && cleanVal.length <= 32;
+    // Public username: 5-32 belgi, faqat harf/raqam/pastki chiziq
+    return /^[A-Za-z0-9_]{5,32}$/.test(cleanVal);
   },
 
   instagram: (value: string) => {

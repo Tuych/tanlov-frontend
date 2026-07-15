@@ -309,7 +309,10 @@ export const useCourseEdit = ({ slug, role }: UseCourseEditProps) => {
       if (phone && !validators.phone(phone))
         addError('phone', "Frontend tekshiruvi: Noto'g'ri telefon raqam (+998...)");
       if (telegram && !validators.telegram(telegram))
-        addError('telegram', "Frontend tekshiruvi: Noto'g'ri Telegram havola");
+        addError(
+          'telegram',
+          "Frontend tekshiruvi: Noto'g'ri Telegram havola. Namuna: @username yoki t.me/+kanalKodi",
+        );
       if (instagram && !validators.instagram(instagram))
         addError('instagram', "Frontend tekshiruvi: Noto'g'ri Instagram havola");
       if (whatsapp && !validators.whatsapp(whatsapp))

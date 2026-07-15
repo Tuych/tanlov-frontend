@@ -176,7 +176,7 @@ export const useStudentSettings = () => {
     }
 
     if (formData.telegram && !validators.telegram(formData.telegram)) {
-      newErrors.telegram = "Noto'g'ri Telegram username. (Nuqta ishlatish mumkin emas, 5-32 belgi)";
+      newErrors.telegram = "Noto'g'ri Telegram havola. Namuna: @username yoki t.me/+kanalKodi";
     }
 
     if (formData.instagram && !validators.instagram(formData.instagram)) {
