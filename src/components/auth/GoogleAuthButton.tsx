@@ -11,7 +11,7 @@ const CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || '';
 
 // Intent bo'yicha standart o'zbekcha matn (istalgancha o'zgartirsa bo'ladi).
 const DEFAULT_LABELS: Record<GoogleAuthIntent, string> = {
-  register_student: "Google orqali ro'yxatdan o'tish",
+  register_student: "Google orqali o'tish",
   login: 'Google bilan kirish',
 };
 

@@ -10,6 +10,7 @@ export interface CursorPaginatedResponse<T> {
 export interface DiscoveryCourse extends DashboardCourse {
   video?: string | null;
   regions?: string[];
+  contacts_display?: Record<string, string>;
   author?: {
     id: number;
     full_name: string;

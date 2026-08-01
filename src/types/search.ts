@@ -21,6 +21,7 @@ export interface SearchCourseItem {
   view_count: number;
   like_count: number;
   comment_count: number;
+  contacts_display?: Record<string, string>;
 }
 
 export interface SearchFacets {

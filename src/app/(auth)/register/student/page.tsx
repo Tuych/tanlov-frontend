@@ -23,21 +23,8 @@ export default function StudentRegisterPage() {
   return (
     <div className="flex items-start justify-center p-4">
       <div className="w-full max-w-md rounded-3xl border border-gray-100 bg-white p-8 shadow-2xl backdrop-blur-xl">
-        <div className="mb-8 text-center">
-          <h2 className="text-2xl font-bold text-gray-900">
-            Ro'yhatdan o'tish
-          </h2>
-        </div>
 
-        {/* Asosiy, eng oson yo'l — Google bilan bir bosishda. Yangi bo'lsa Student ochiladi. */}
-        <GoogleAuthButton intent="register_student" />
 
-        {/* Ajratuvchi */}
-        <div className="my-6 flex items-center gap-3">
-          <div className="h-px flex-1 bg-gray-200" />
-          <span className="text-xs font-medium text-gray-400">yoki email bilan</span>
-          <div className="h-px flex-1 bg-gray-200" />
-        </div>
 
         <form onSubmit={handleSubmit} noValidate className="space-y-5">
           <div>
@@ -111,21 +98,24 @@ export default function StudentRegisterPage() {
           </button>
         </form>
 
+        {/* Ajratuvchi */}
+        <div className="my-6 flex items-center gap-3">
+          <div className="h-px flex-1 bg-gray-200" />
+          <span className="text-xs font-medium text-gray-400">yoki</span>
+          <div className="h-px flex-1 bg-gray-200" />
+        </div>
+
+        {/* Asosiy, eng oson yo'l — Google bilan bir bosishda. Yangi bo'lsa Student ochiladi. */}
+        <GoogleAuthButton intent="register_student" />
+
+
+
         <div className="mt-6 text-center text-sm text-gray-600">
           Avval ro'yxatdan o'tganmisiz?{' '}
           <Link href="/login" className="font-medium text-blue-600 hover:underline">
             Kirish
           </Link>
         </div>
-
-        <p className="mt-6 text-center text-sm text-gray-600">
-          <Link
-            href="/register"
-            className="font-semibold text-gray-800 transition-colors hover:underline"
-          >
-            ← Orqaga
-          </Link>
-        </p>
       </div>
     </div>
   );

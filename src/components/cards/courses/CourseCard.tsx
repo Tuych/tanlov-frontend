@@ -2,10 +2,12 @@
 
 import React, { useState, useRef } from 'react';
 import Link from 'next/link';
+import { ArrowRight, PhoneCall } from 'lucide-react';
 import { formatDate, formatPrice } from '@/utils/formatters';
 import Image from 'next/image';
 import { getFullImageUrl } from '@/utils/url';
 import { DiscoveryCourse } from '@/types/discovery';
+import { ContactModal } from '@/components/modals/ContactModal';
 
 const formatStatCount = (num: number) => {
   if (!num) return '0';
@@ -28,6 +30,9 @@ export const CourseCard = ({ item }: { item: DiscoveryCourse | any }) => {
   const [isPlaying, setIsPlaying] = useState(false);
   const [hasUserInteracted, setHasUserInteracted] = useState(false);
   const [isLoadingVideo, setIsLoadingVideo] = useState(false);
+  const [isContactOpen, setIsContactOpen] = useState(false);
+
+  const contacts = item?.contacts_display || {};
 
   const formattedDate = formatDate(item?.created_at);
   const formattedPrice = formatPrice(item?.price);
@@ -348,14 +353,38 @@ export const CourseCard = ({ item }: { item: DiscoveryCourse | any }) => {
             <span className="text-[15px] font-bold text-gray-800">{formattedPrice}</span>
           </p>
 
-          <Link
-            href={`/courses/${item?.slug || item?.id}`}
-            className="rounded-lg bg-gray-900 px-4 py-1.5 text-[12px] font-medium text-white transition-colors hover:bg-gray-800 hover:shadow-md"
-          >
-            Batafsil
-          </Link>
+          {/* Yonma-yon 2 ta tugma: Aloqa + Batafsil (o'q belgisi) */}
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setIsContactOpen(true)}
+              title="Aloqa ma'lumotlari"
+              aria-label="Aloqa ma'lumotlarini ko'rish"
+              className="flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-[12px] font-medium text-indigo-600 transition-all hover:border-indigo-300 hover:bg-indigo-100 hover:shadow-sm active:scale-95"
+            >
+              <PhoneCall size={14} />
+              <span>Aloqa</span>
+            </button>
+
+            <Link
+              href={`/courses/${item?.slug || item?.id}`}
+              title="Batafsil"
+              aria-label="Kurs haqida batafsil"
+              className="flex items-center justify-center rounded-lg bg-gray-900 px-3 py-1.5 text-white transition-colors hover:bg-gray-800 hover:shadow-md"
+            >
+              <ArrowRight size={16} />
+            </Link>
+          </div>
         </div>
       </div>
+
+      {/* Aloqa ma'lumotlari modali */}
+      <ContactModal
+        isOpen={isContactOpen}
+        onClose={() => setIsContactOpen(false)}
+        title={item?.title || 'Aloqa'}
+        contacts={contacts}
+      />
     </div>
   );
 };

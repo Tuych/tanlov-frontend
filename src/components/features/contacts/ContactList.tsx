@@ -64,7 +64,14 @@ export interface ContactItemProps {
   url?: string;
 }
 
-export default function ContactList({ contacts }: { contacts: ContactItemProps[] }) {
+export default function ContactList({
+  contacts,
+  columns = 2,
+}: {
+  contacts: ContactItemProps[];
+  /** 1 — har doim bitta ustun; 2 — sm'dan boshlab ikki ustun (default) */
+  columns?: 1 | 2;
+}) {
   const { copiedId, handleCopy } = useContactActions();
 
   if (!contacts || contacts.length === 0) {
@@ -76,7 +83,7 @@ export default function ContactList({ contacts }: { contacts: ContactItemProps[]
   }
 
   return (
-    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+    <div className={`grid gap-3 grid-cols-1 ${columns === 2 ? 'sm:grid-cols-2' : ''}`}>
       {contacts.map((contact, index) => {
   // 1. Platformani xavfsiz olish (undefined bo'lsa 'website' fallback)
   const platformKey = contact.platform?.toLowerCase() || 'website';
