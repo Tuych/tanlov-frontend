@@ -4,6 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { Input } from '@/components/ui/Input';
 import AlertMessage from '@/components/ui/AlertMessage';
+import GoogleAuthButton from '@/components/auth/GoogleAuthButton';
 import { useLogin } from './hooks/useLogin';
 
 export default function LoginPage() {
@@ -55,6 +56,16 @@ export default function LoginPage() {
             {loading ? 'Tekshirilmoqda...' : 'Kod olish'}
           </button>
         </form>
+
+        {/* Ajratuvchi */}
+        <div className="my-6 flex items-center gap-3">
+          <div className="h-px flex-1 bg-gray-200" />
+          <span className="text-xs font-medium text-gray-400">yoki</span>
+          <div className="h-px flex-1 bg-gray-200" />
+        </div>
+
+        {/* Google bilan kirish — barcha rolelar uchun. Faqat ro'yxatdan o'tganlar kira oladi. */}
+        <GoogleAuthButton intent="login" />
 
         <div className="mt-8 text-center">
           <p className="text-sm text-gray-600">

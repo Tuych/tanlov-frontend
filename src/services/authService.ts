@@ -8,6 +8,8 @@ import {
   LoginInitiateRequest,
   MessageResponse,
   UserData,
+  GoogleAuthRequest,
+  GoogleAuthResponse,
 } from '@/types/auth';
 
 export const authService = {
@@ -38,6 +40,11 @@ export const authService = {
 
   loginVerify: async (data: VerifyOtpRequest) => {
     const response = await api.post<AuthTokenResponse>('/users/login/verify/', data);
+    return response.data;
+  },
+
+  googleAuth: async (data: GoogleAuthRequest): Promise<GoogleAuthResponse> => {
+    const response = await api.post<GoogleAuthResponse>('/users/auth/google/', data);
     return response.data;
   },
 

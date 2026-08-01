@@ -21,6 +21,20 @@ export interface AuthTokenResponse {
   full_name: string;
 }
 
+export type GoogleAuthIntent = 'login' | 'register_student';
+
+export interface GoogleAuthRequest {
+  credential: string;
+  intent: GoogleAuthIntent;
+}
+
+// Backend GoogleAuthView javobi (JWT cookie'ga yoziladi, tanada meta qaytadi).
+export interface GoogleAuthResponse {
+  role: 'STUDENT' | 'TEACHER' | 'ADMIN' | 'CENTER';
+  full_name: string;
+  email: string;
+}
+
 export interface MessageResponse {
   detail: string;
   email?: string;

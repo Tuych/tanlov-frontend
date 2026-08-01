@@ -5,6 +5,7 @@ import React from 'react';
 import Link from 'next/link';
 import { Input } from '@/components/ui/Input';
 import AlertMessage from '@/components/ui/AlertMessage';
+import GoogleAuthButton from '@/components/auth/GoogleAuthButton';
 import { useStudentRegister } from './hooks/useStudentRegister';
 
 export default function StudentRegisterPage() {
@@ -26,6 +27,16 @@ export default function StudentRegisterPage() {
           <h2 className="text-2xl font-bold text-gray-900">
             Ro'yhatdan o'tish
           </h2>
+        </div>
+
+        {/* Asosiy, eng oson yo'l — Google bilan bir bosishda. Yangi bo'lsa Student ochiladi. */}
+        <GoogleAuthButton intent="register_student" />
+
+        {/* Ajratuvchi */}
+        <div className="my-6 flex items-center gap-3">
+          <div className="h-px flex-1 bg-gray-200" />
+          <span className="text-xs font-medium text-gray-400">yoki email bilan</span>
+          <div className="h-px flex-1 bg-gray-200" />
         </div>
 
         <form onSubmit={handleSubmit} noValidate className="space-y-5">
