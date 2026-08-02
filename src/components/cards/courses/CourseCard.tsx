@@ -2,7 +2,7 @@
 
 import React, { useState, useRef } from 'react';
 import Link from 'next/link';
-import { ArrowRight, PhoneCall } from 'lucide-react';
+import { ArrowRight,  Link as LinkIcon} from 'lucide-react';
 import { formatDate, formatPrice } from '@/utils/formatters';
 import Image from 'next/image';
 import { getFullImageUrl } from '@/utils/url';
@@ -360,10 +360,9 @@ export const CourseCard = ({ item }: { item: DiscoveryCourse | any }) => {
               onClick={() => setIsContactOpen(true)}
               title="Aloqa ma'lumotlari"
               aria-label="Aloqa ma'lumotlarini ko'rish"
-              className="flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-[12px] font-medium text-indigo-600 transition-all hover:border-indigo-300 hover:bg-indigo-100 hover:shadow-sm active:scale-95"
+              className="flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-[12px] font-medium text-indigo-700 transition-all hover:border-indigo-300 hover:bg-indigo-100 hover:shadow-sm active:scale-95"
             >
-              <PhoneCall size={14} />
-              <span>Aloqa</span>
+              <LinkIcon size={16} />
             </button>
 
             <Link

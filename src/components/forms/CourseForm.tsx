@@ -561,7 +561,7 @@ export const CourseForm: React.FC<CourseFormProps> = ({ role }) => {
             <Input
               id="website"
               name="website"
-              label="Web Sayt"
+              label="Havola (Web sayt, ruyhatdan o'tish yoki ...)"
               placeholder="https://42.uz/python-kursi/"
               value={formData.website}
               onChange={handleChange}

@@ -12,6 +12,7 @@ import {
   Facebook,
   Youtube,
   Globe,
+  Link2
 } from 'lucide-react';
 import { useContactActions } from './hooks/useContactActions';
 import { formatContact } from '@/utils/formatters';
@@ -44,9 +45,9 @@ const PLATFORM_CONFIG: Record<string, { icon: React.ReactNode; color: string; la
     label: 'WhatsApp',
   },
   website: {
-    icon: <Globe size={16} />,
+    icon: <Link2 size={16} />,
     color: 'text-indigo-600  border-indigo-300',
-    label: 'Veb-sayt',
+    label: 'Havola (web-sayt, ruyhatdan utish yoki ...)',
   },
   youtube: {
     icon: <Youtube size={16} />,
@@ -108,10 +109,10 @@ export default function ContactList({
           {config.icon}
         </div>
         <div className="flex flex-col overflow-hidden">
-          <span className="text-[10px] font-bold tracking-wider text-gray-800 uppercase">
+          <span className="text-[10px] font-bold tracking-wider text-gray-800">
             {config.label}
           </span>
-          <span className="truncate text-[13px] font-semibold text-gray-800" title={displayValue}>
+          <span className="truncate text-[11px] font-semibold text-gray-800" title={displayValue}>
             {displayValue}
           </span>
         </div>

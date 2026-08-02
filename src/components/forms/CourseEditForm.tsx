@@ -613,7 +613,7 @@ export const CourseEditForm: React.FC<CourseEditFormProps> = ({ id, role }) => {
               />
               <Input
                 name="website"
-                label="Web-sayt"
+                label="Havola (web sayt, ruyhatdan o'tish yoki ...)"
                 value={formData.website}
                 onChange={handleChange}
                 error={errors.website?.[0]}
