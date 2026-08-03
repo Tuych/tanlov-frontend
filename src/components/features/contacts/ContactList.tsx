@@ -46,8 +46,8 @@ const PLATFORM_CONFIG: Record<string, { icon: React.ReactNode; color: string; la
   },
   website: {
     icon: <Link2 size={16} />,
-    color: 'text-indigo-600  border-indigo-300',
-    label: 'Havola (web-sayt, ruyhatdan utish yoki ...)',
+    color: 'text-gray-800  border-gray-500',
+    label: 'Havola yoki web sayt',
   },
   youtube: {
     icon: <Youtube size={16} />,
@@ -112,7 +112,7 @@ export default function ContactList({
           <span className="text-[10px] font-bold tracking-wider text-gray-800">
             {config.label}
           </span>
-          <span className="truncate text-[11px] font-semibold text-gray-800" title={displayValue}>
+          <span className="truncate text-[10px] font-semibold text-blue-700" title={displayValue}>
             {displayValue}
           </span>
         </div>

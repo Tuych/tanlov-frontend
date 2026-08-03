@@ -24,7 +24,9 @@ export default function StudentRegisterPage() {
     <div className="flex items-start justify-center p-4">
       <div className="w-full max-w-md rounded-3xl border border-gray-100 bg-white p-8 shadow-2xl backdrop-blur-xl">
 
-
+        <div className="mb-6 text-center">
+          <h2 className="text-2xl font-bold text-gray-900">Ro'yhatdan o'tish</h2>
+        </div>
 
         <form onSubmit={handleSubmit} noValidate className="space-y-5">
           <div>
