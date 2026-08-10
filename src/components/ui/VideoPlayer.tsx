@@ -48,6 +48,10 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({ videoUrl, thumbnailUrl
         ref={videoRef}
         src={videoUrl}
         controls={isPlaying}
+        // Foydalanuvchi Play bosmaguncha video baytlari yuklanmaydi -> cold-load'da
+        // sekin mobil ulanishni band qilmaydi. Play bosilganda handlePlay() yuklaydi.
+        preload="none"
+        poster={thumbnailUrl}
         className={`h-full w-full object-contain outline-none ${!isPlaying ? 'hidden' : 'block'}`}
       >
         Sizning brauzeringiz ushbu videoni qo'llab-quvvatlamaydi.

@@ -49,7 +49,10 @@ export const CourseMedia = ({
           className={`h-full w-full object-contain transition-opacity duration-500 ${hasStarted ? 'opacity-100' : 'hidden opacity-0'}`}
           playsInline
           controls={hasStarted}
-          preload="metadata"
+          // Poster rasm (course.image) alohida ko'rsatiladi, shuning uchun video
+          // baytlari faqat Play bosilganda yuklansin -> cold-load mobil ulanishni band qilmaydi.
+          preload="none"
+          poster={course.image || '/placeholder-course.jpg'}
           onWaiting={() => setIsWaiting(true)}
           onPlaying={() => {
             setIsWaiting(false);

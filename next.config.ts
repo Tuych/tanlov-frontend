@@ -1,6 +1,14 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
+    // Rasmlar R2 ga yuklanayotganda allaqachon WebP + <=200KB qilib siqiladi
+    // (apps/common/utils.py -> compress_image), va R2 Cloudflare CDN orqali beriladi.
+    // Shuning uchun Vercel Image Optimizer ortiqcha to'siq: mobil internetda
+    // /_next/image so'rovlari timeout bo'lib, rasm 3-4 marta yangilangach chiqardi.
+    // unoptimized: true -> rasmlar to'g'ridan media.tanlov.app (Cloudflare edge) dan keladi.
+    unoptimized: true,
+    // Optimizatsiya kelajakda qayta yoqilsa ham, edge kesh 1 yil saqlansin.
+    minimumCacheTTL: 31536000,
     remotePatterns: [
       // 1. Production Cloudflare R2 manzili (tanlov-prod)
       {
