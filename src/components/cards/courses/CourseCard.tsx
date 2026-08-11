@@ -31,6 +31,9 @@ export const CourseCard = ({ item }: { item: DiscoveryCourse | any }) => {
   const [hasUserInteracted, setHasUserInteracted] = useState(false);
   const [isLoadingVideo, setIsLoadingVideo] = useState(false);
   const [isContactOpen, setIsContactOpen] = useState(false);
+  // Rasm yuklanmasa (sovuq edge kesh / sekin mobil ulanish), foydalanuvchi
+  // sahifani yangilamasdan avtomatik qayta urinamiz (backoff bilan, 3 martagacha).
+  const [imgRetry, setImgRetry] = useState(0);
 
   const contacts = item?.contacts_display || {};
 
@@ -40,6 +43,12 @@ export const CourseCard = ({ item }: { item: DiscoveryCourse | any }) => {
   const safeImageUrl =
     getFullImageUrl(cleanMediaUrl(item?.image)) || '/images/default_course_image.png';
   const safeVideoUrl = getFullImageUrl(cleanMediaUrl(item?.video));
+
+  // Qayta urinishда URL'ga token qo'shamiz -> brauzer yangi so'rov yuboradi.
+  const posterSrc =
+    imgRetry > 0
+      ? `${safeImageUrl}${safeImageUrl.includes('?') ? '&' : '?'}retry=${imgRetry}`
+      : safeImageUrl;
 
   const viewCount = formatStatCount(item?.view_count);
   const commentCount = formatStatCount(item?.comment_count);
@@ -140,10 +149,18 @@ export const CourseCard = ({ item }: { item: DiscoveryCourse | any }) => {
 
             {!isPlaying && (
               <Image
-                src={safeImageUrl}
+                src={posterSrc}
                 alt={item?.title || 'Kurs rasmi'}
                 fill
                 unoptimized={true}
+                onError={() => {
+                  if (imgRetry < 3) {
+                    setTimeout(
+                      () => setImgRetry((r) => r + 1),
+                      800 * (imgRetry + 1),
+                    );
+                  }
+                }}
                 className="object-cover transition-transform duration-500 group-hover:scale-105"
               />
             )}
