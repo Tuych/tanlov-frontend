@@ -6,7 +6,6 @@ import './globals.css';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import { AuthProvider } from '@/context/AuthContext';
-import MobileAuthWarningModal from '@/components/modals/MobileAuthWarningModal';
 
 const poppins = Poppins({
   subsets: ['latin'],
@@ -89,8 +88,6 @@ export default function RootLayout({
 
         {/* AuthProvider butun ilovani o'rab turadi */}
         <AuthProvider>
-        <MobileAuthWarningModal />
-
           <Header />
           <main className="flex-grow">{children}</main>
 

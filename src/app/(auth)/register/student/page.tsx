@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { Input } from '@/components/ui/Input';
 import AlertMessage from '@/components/ui/AlertMessage';
 import GoogleAuthButton from '@/components/auth/GoogleAuthButton';
+import MobileAuthWarningModal from '@/components/modals/MobileAuthWarningModal';
 import { useStudentRegister } from './hooks/useStudentRegister';
 
 export default function StudentRegisterPage() {
@@ -22,6 +23,7 @@ export default function StudentRegisterPage() {
 
   return (
     <div className="flex items-start justify-center p-4">
+      <MobileAuthWarningModal context="register" />
       <div className="w-full max-w-md rounded-3xl border border-gray-100 bg-white p-8 shadow-2xl backdrop-blur-xl">
 
         <div className="mb-6 text-center">

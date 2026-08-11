@@ -52,7 +52,7 @@ export default function Header() {
         <div className="flex items-center justify-between">
           {/* Logo */}
           <Link
-            href="/"
+            href="/home"
             className="group flex items-baseline select-none"
           >
             <span className="text-2xl   font-extrabold tracking-tighter text-slate-900 transition-colors group-hover:text-black md:text-3xl">
@@ -66,8 +66,8 @@ export default function Header() {
           {/* Desktop Menu */}
           <div className="hidden items-center space-x-6 text-gray-800 md:flex">
             <Link
-              href="/"
-              className={`font-semibold text-sm ${isActive('/') ? 'text-indigo-600' : 'hover:text-indigo-600'}`}
+              href="/home"
+              className={`font-semibold text-sm ${isActive('/home') ? 'text-indigo-600' : 'hover:text-indigo-600'}`}
             >
               Bosh sahifa
             </Link>
@@ -161,9 +161,9 @@ export default function Header() {
               {/* Asosiy sahifalar */}
               <div className="flex flex-col space-y-2">
                 <Link
-                  href="/"
+                  href="/home"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className={`block px-4 py-3 font-medium transition-colors ${isActive('/') ? 'bg-gray-100' : 'text-gray-900'}`}
+                  className={`block px-4 py-3 font-medium transition-colors ${isActive('/home') ? 'bg-gray-100' : 'text-gray-900'}`}
                 >
                   Bosh sahifa
                 </Link>

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Input } from '@/components/ui/Input';
 import AlertMessage from '@/components/ui/AlertMessage';
 import GoogleAuthButton from '@/components/auth/GoogleAuthButton';
+import MobileAuthWarningModal from '@/components/modals/MobileAuthWarningModal';
 import { useLogin } from './hooks/useLogin';
 
 export default function LoginPage() {
@@ -24,6 +25,7 @@ export default function LoginPage() {
 
   return (
     <div className="flex items-center justify-center p-4">
+      <MobileAuthWarningModal context="login" />
       <div className="w-full max-w-md rounded-3xl border border-gray-100 bg-white p-8 shadow-xl">
         <div className="mb-8 text-center">
           <h2 className="text-3xl font-bold text-gray-900">Kirish</h2>
