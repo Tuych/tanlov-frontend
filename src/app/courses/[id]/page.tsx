@@ -7,6 +7,7 @@ import { Flag } from 'lucide-react';
 import { useCourseLogic } from './hooks/useCourseLogic';
 import { useCourseComments } from './hooks/useCourseComments';
 import { CourseMedia, CourseStats, CourseTabsNav } from './components/CourseInfoComponents';
+import { SimilarCourses } from './components/SimilarCourses';
 import { AboutTab } from './components/tabs/AboutTab';
 import { ContactsTab } from './components/tabs/ContactsTab';
 import { CommentsTab } from './components/tabs/CommentsTab';
@@ -92,6 +93,7 @@ export default function CourseDetailPage() {
           activeTab={activeTab}
           reviewsCount={course.comment_count}
           onTabChange={setActiveTab}
+          onReport={openReportModal}
         />
 
         {activeTab === 'comments' && (
@@ -103,16 +105,10 @@ export default function CourseDetailPage() {
         {activeTab === 'contacts' && (
           <ContactsTab course={course} onClose={() => setActiveTab(null)} />
         )}
-
-        <div className="flex flex-col items-center gap-4 pt-2 pb-6 text-center">
-          <button
-            onClick={openReportModal}
-            className="flex items-center gap-1.5 px-3 text-[11px] font-medium text-red-600 transition-colors hover:text-red-700 sm:text-xs"
-          >
-            Shikoyat yuborish
-          </button>
-        </div>
       </div>
+
+      {/* Joriy kursga o'xshash kurslar (Meilisearch, serverga yuksiz) */}
+      <SimilarCourses course={course} />
 
       <ReportModal
         isOpen={isReportModalOpen}

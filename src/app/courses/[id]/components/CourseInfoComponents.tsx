@@ -11,6 +11,7 @@ import {
   MessageSquare,
   Info,
   PhoneCall,
+  MoreVertical,
 } from 'lucide-react';
 
 export const CourseMedia = ({
@@ -185,9 +186,14 @@ export const CourseStats = ({
   </div>
 );
 
-type TabProps = { activeTab: string | null; reviewsCount: number; onTabChange: (id: any) => void };
+type TabProps = {
+  activeTab: string | null;
+  reviewsCount: number;
+  onTabChange: (id: any) => void;
+  onReport: () => void;
+};
 
-export const CourseTabsNav = ({ activeTab, reviewsCount, onTabChange }: TabProps) => {
+export const CourseTabsNav = ({ activeTab, reviewsCount, onTabChange, onReport }: TabProps) => {
   const tabs = [
     { id: 'comments', label: `Izohlar`, icon: MessageSquare },
     { id: 'about', label: 'Kurs haqida', icon: Info },
@@ -213,6 +219,16 @@ export const CourseTabsNav = ({ activeTab, reviewsCount, onTabChange }: TabProps
             </button>
           );
         })}
+
+        {/* Shikoyat: 3 ta vertikal qizil nuqta -> shikoyat modali */}
+        <button
+          onClick={onReport}
+          title="Shikoyat yuborish"
+          aria-label="Shikoyat yuborish"
+          className="flex shrink-0 snap-center items-center justify-center rounded-xl border border-transparent bg-gray-200 p-2 text-red-600 transition-all duration-200 outline-none hover:bg-red-50 hover:text-red-700 active:scale-95 sm:p-3.5"
+        >
+          <MoreVertical size={20} />
+        </button>
       </div>
     </div>
   );
