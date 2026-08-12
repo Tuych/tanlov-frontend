@@ -2,14 +2,15 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { CourseDetailResponse } from '@/types/courseDetail';
 import { formatPrice } from '@/utils/formatters';
-import { MapPin, Globe, LayoutGrid, Wallet, ChevronDown, ChevronUp } from 'lucide-react';
+import { MapPin, Globe, LayoutGrid, Wallet, ChevronDown, ChevronUp, Flag } from 'lucide-react';
 
 interface AboutTabProps {
   course: CourseDetailResponse;
   onClose: () => void;
+  onReport: () => void;
 }
 
-export const AboutTab = ({ course, onClose }: AboutTabProps) => {
+export const AboutTab = ({ course, onClose, onReport }: AboutTabProps) => {
   const [isDescExpanded, setIsDescExpanded] = useState(false);
   const authorProfileLink =
     course.author.role === 'CENTER'
@@ -168,6 +169,16 @@ export const AboutTab = ({ course, onClose }: AboutTabProps) => {
             </div>
           )}
         </div>
+      </div>
+
+      {/* Shikoyat: kartaning eng pastida, nozik matnli havola */}
+      <div className="mt-8 flex justify-center border-t border-gray-100 pt-4">
+        <button
+          onClick={onReport}
+          className="flex items-center gap-1.5 text-xs font-medium text-red-600 transition-colors outline-none active:scale-95"
+        >
+          Kurs haqida shikoyat qilish
+        </button>
       </div>
     </div>
   );

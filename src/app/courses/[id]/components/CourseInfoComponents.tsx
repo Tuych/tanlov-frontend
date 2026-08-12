@@ -8,19 +8,16 @@ import {
   Heart,
   MessageCircle,
   Calendar,
-  MoreVertical,
 } from 'lucide-react';
 
 export const CourseMedia = ({
   course,
   onToggleFav,
   isFavoriting,
-  onReport,
 }: {
   course: CourseDetailResponse;
   onToggleFav: () => void;
   isFavoriting: boolean;
-  onReport: () => void;
 }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [hasStarted, setHasStarted] = useState(false);
@@ -42,7 +39,7 @@ export const CourseMedia = ({
   };
 
   return (
-    <div className="group relative mb-8 flex aspect-video w-full items-center justify-center overflow-hidden rounded-2xl border border-gray-200 bg-black shadow-sm">
+    <div className="group relative left-1/2 mb-8 flex aspect-video w-screen -translate-x-1/2 items-center justify-center overflow-hidden bg-black shadow-sm sm:left-auto sm:w-full sm:translate-x-0 sm:rounded-xl sm:border sm:border-gray-200">
       {course.video && (
         <video
           ref={videoRef}
@@ -110,16 +107,6 @@ export const CourseMedia = ({
           </div>
         </div>
       )}
-
-      {/* Shikoyat: video blokining chap-yuqori burchagi, 3 qizil vertikal nuqta */}
-      <button
-        onClick={onReport}
-        title="Shikoyat yuborish"
-        aria-label="Shikoyat yuborish"
-        className="absolute top-4 left-4 z-30 flex items-center justify-center rounded-full bg-black/40 p-2.5 backdrop-blur-sm transition-all duration-300 outline-none hover:bg-black/60 active:scale-90"
-      >
-        <MoreVertical className="h-5 w-5 text-red-500 sm:h-6 sm:w-6" />
-      </button>
 
       <button
         onClick={onToggleFav}

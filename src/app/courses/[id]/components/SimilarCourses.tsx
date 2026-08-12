@@ -19,7 +19,7 @@ export function SimilarCourses({ course }: { course: CourseDetailResponse }) {
   if (!loading && items.length === 0) return null;
 
   return (
-    <section className="mt-8 border-t border-gray-200 pt-10">
+    <section className="mt-8  pt-10">
       <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {loading

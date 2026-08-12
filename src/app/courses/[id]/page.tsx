@@ -3,7 +3,6 @@ import { BackButton } from '@/components/ui/BackButton';
 
 import React from 'react';
 import Link from 'next/link';
-import { Flag } from 'lucide-react';
 import { useCourseLogic } from './hooks/useCourseLogic';
 import { useCourseComments } from './hooks/useCourseComments';
 import { CourseMedia, CourseStats, CourseTabsNav } from './components/CourseInfoComponents';
@@ -82,16 +81,13 @@ export default function CourseDetailPage() {
   return (
     <div className="py-2 md:py-3">
       <div className="container mx-auto max-w-3xl px-4 sm:px-6">
-        <div className="mb-3 text-center text-lg font-semibold text-gray-900 md:text-xl">
-          <h1>{course.title}</h1>
+        <div className="mb-3">
+          <h1 className="px-4 text-center text-base font-semibold text-gray-900 md:text-lg">
+            {course.title}
+          </h1>
         </div>
 
-        <CourseMedia
-          course={course}
-          onToggleFav={toggleFavorite}
-          isFavoriting={isFavoriting}
-          onReport={openReportModal}
-        />
+        <CourseMedia course={course} onToggleFav={toggleFavorite} isFavoriting={isFavoriting} />
         <CourseStats course={course} onLike={handleLike} isLiking={isLiking} />
 
         <CourseTabsNav
@@ -104,7 +100,13 @@ export default function CourseDetailPage() {
           <CommentsTab {...commentsLogic} onClose={() => setActiveTab(null)} />
         )}
 
-        {activeTab === 'about' && <AboutTab course={course} onClose={() => setActiveTab(null)} />}
+        {activeTab === 'about' && (
+          <AboutTab
+            course={course}
+            onClose={() => setActiveTab(null)}
+            onReport={openReportModal}
+          />
+        )}
 
         {activeTab === 'contacts' && (
           <ContactsTab course={course} onClose={() => setActiveTab(null)} />
