@@ -8,9 +8,6 @@ import {
   Heart,
   MessageCircle,
   Calendar,
-  MessageSquare,
-  Info,
-  PhoneCall,
   MoreVertical,
 } from 'lucide-react';
 
@@ -18,10 +15,12 @@ export const CourseMedia = ({
   course,
   onToggleFav,
   isFavoriting,
+  onReport,
 }: {
   course: CourseDetailResponse;
   onToggleFav: () => void;
   isFavoriting: boolean;
+  onReport: () => void;
 }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [hasStarted, setHasStarted] = useState(false);
@@ -112,6 +111,16 @@ export const CourseMedia = ({
         </div>
       )}
 
+      {/* Shikoyat: video blokining chap-yuqori burchagi, 3 qizil vertikal nuqta */}
+      <button
+        onClick={onReport}
+        title="Shikoyat yuborish"
+        aria-label="Shikoyat yuborish"
+        className="absolute top-4 left-4 z-30 flex items-center justify-center rounded-full bg-black/40 p-2.5 backdrop-blur-sm transition-all duration-300 outline-none hover:bg-black/60 active:scale-90"
+      >
+        <MoreVertical className="h-5 w-5 text-red-500 sm:h-6 sm:w-6" />
+      </button>
+
       <button
         onClick={onToggleFav}
         disabled={isFavoriting}
@@ -190,45 +199,35 @@ type TabProps = {
   activeTab: string | null;
   reviewsCount: number;
   onTabChange: (id: any) => void;
-  onReport: () => void;
 };
 
-export const CourseTabsNav = ({ activeTab, reviewsCount, onTabChange, onReport }: TabProps) => {
+export const CourseTabsNav = ({ activeTab, onTabChange }: TabProps) => {
   const tabs = [
-    { id: 'comments', label: `Izohlar`, icon: MessageSquare },
-    { id: 'about', label: 'Kurs haqida', icon: Info },
-    { id: 'contacts', label: 'Aloqa', icon: PhoneCall },
+    { id: 'comments', label: 'Izohlar' },
+    { id: 'about', label: 'Kurs haqida' },
+    { id: 'contacts', label: 'Aloqa' },
   ];
 
   return (
-    <div className="relative mb-10 w-full">
-      <div className="hide-scrollbar -mx-4 flex snap-x items-center justify-center gap-2.5 overflow-x-auto px-4 pb-2 sm:mx-0 sm:justify-center sm:gap-4 sm:px-2">
+    <div className="mb-10 w-full">
+      {/* Tugmalar matn kengligicha (yon padding kichik), markazda ixcham */}
+      <div className="flex items-center justify-center gap-2">
         {tabs.map((tab) => {
           const isActive = activeTab === tab.id;
           return (
             <button
               key={tab.id}
               onClick={() => onTabChange(isActive ? null : tab.id)}
-              className={`flex snap-center items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm font-medium whitespace-nowrap transition-all duration-200 outline-none sm:px-6 sm:py-3.5 sm:text-base ${
+              className={`rounded-sm px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-all duration-200 outline-none sm:text-sm ${
                 isActive
                   ? 'border border-gray-900 bg-gray-900 text-white shadow-sm'
                   : 'border border-transparent bg-gray-200 text-gray-900 active:scale-95'
               }`}
             >
-              <span className="tracking-wide">{tab.label}</span>
+              {tab.label}
             </button>
           );
         })}
-
-        {/* Shikoyat: 3 ta vertikal qizil nuqta -> shikoyat modali */}
-        <button
-          onClick={onReport}
-          title="Shikoyat yuborish"
-          aria-label="Shikoyat yuborish"
-          className="flex shrink-0 snap-center items-center justify-center rounded-xl border border-transparent bg-gray-200 p-2 text-red-600 transition-all duration-200 outline-none hover:bg-red-50 hover:text-red-700 active:scale-95 sm:p-3.5"
-        >
-          <MoreVertical size={20} />
-        </button>
       </div>
     </div>
   );

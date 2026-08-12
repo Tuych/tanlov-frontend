@@ -19,12 +19,8 @@ export function SimilarCourses({ course }: { course: CourseDetailResponse }) {
   if (!loading && items.length === 0) return null;
 
   return (
-    <section className="mt-8 border-t border-gray-100 pt-8">
+    <section className="mt-8 border-t border-gray-200 pt-10">
       <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8">
-        <h2 className="mb-5 text-center text-lg font-semibold text-gray-900 md:text-xl">
-          O'xshash kurslar
-        </h2>
-
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {loading
             ? Array.from({ length: 3 }).map((_, i) => <CourseFeedSkeleton key={i} />)

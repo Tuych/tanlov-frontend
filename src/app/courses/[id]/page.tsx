@@ -86,14 +86,18 @@ export default function CourseDetailPage() {
           <h1>{course.title}</h1>
         </div>
 
-        <CourseMedia course={course} onToggleFav={toggleFavorite} isFavoriting={isFavoriting} />
+        <CourseMedia
+          course={course}
+          onToggleFav={toggleFavorite}
+          isFavoriting={isFavoriting}
+          onReport={openReportModal}
+        />
         <CourseStats course={course} onLike={handleLike} isLiking={isLiking} />
 
         <CourseTabsNav
           activeTab={activeTab}
           reviewsCount={course.comment_count}
           onTabChange={setActiveTab}
-          onReport={openReportModal}
         />
 
         {activeTab === 'comments' && (
