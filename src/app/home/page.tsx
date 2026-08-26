@@ -73,7 +73,7 @@ export default function Home() {
             ) : loading ? (
               <StatsSkeleton />
             ) : (
-              <div className="animate-in fade-in grid grid-cols-1 gap-6 text-center duration-500 sm:grid-cols-2">
+              <div className="animate-in fade-in grid grid-cols-1 gap-6 text-center duration-500 sm:grid-cols-3">
                 <div>
                   <div className="text-3xl font-bold text-indigo-600">{stats?.coursesCount}+</div>
                   <p className="mt-1 text-gray-600">Saytdagi mavjud Kurslar</p>
@@ -84,6 +84,13 @@ export default function Home() {
                     {stats?.teachersAndCentersCount}+
                   </div>
                   <p className="mt-1 text-gray-600">O'qituvchilar va Markazlar</p>
+                </div>
+
+                <div>
+                  <div className="text-3xl font-bold text-emerald-600">
+                    {stats?.dailyAvgVisitors}+
+                  </div>
+                  <p className="mt-1 text-gray-600">Kunlik o'rtacha tashrifchi</p>
                 </div>
               </div>
             )}

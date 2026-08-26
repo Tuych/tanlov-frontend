@@ -11,4 +11,14 @@ export const commonService = {
     const response = await api.get('/common/statistics/');
     return response.data;
   },
+
+  // Saytga tashrifni qayd etish (fire-and-forget). Backend 30 daqiqada bir marta
+  // sanaydi; xatolik yuz bersa jimgina o'tkazib yuboramiz (UX ga ta'sir qilmasin).
+  trackVisit: async (): Promise<void> => {
+    try {
+      await api.post('/common/track-visit/');
+    } catch {
+      // statistika pingi kritik emas — xatolikni yutamiz
+    }
+  },
 };

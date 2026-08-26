@@ -6,6 +6,7 @@ import './globals.css';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import { AuthProvider } from '@/context/AuthContext';
+import VisitTracker from '@/components/features/VisitTracker';
 
 const poppins = Poppins({
   subsets: ['latin'],
@@ -88,6 +89,7 @@ export default function RootLayout({
 
         {/* AuthProvider butun ilovani o'rab turadi */}
         <AuthProvider>
+          <VisitTracker />
           <Header />
           <main className="flex-grow">{children}</main>
 

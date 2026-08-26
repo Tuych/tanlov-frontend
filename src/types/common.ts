@@ -29,6 +29,7 @@ export interface LandingStats {
   teachers_count: number;
   centers_count: number;
   students_count: number;
+  daily_avg_visitors: number;
 }
 
 export interface ErrorState {

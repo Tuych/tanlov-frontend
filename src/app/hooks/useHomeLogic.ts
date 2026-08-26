@@ -9,6 +9,7 @@ interface DisplayStats {
   coursesCount: string;
   teachersAndCentersCount: string;
   studentsCount: string;
+  dailyAvgVisitors: string;
 }
 
 export const useHomeLogic = () => {
@@ -30,6 +31,7 @@ export const useHomeLogic = () => {
         coursesCount: formatStatNumber(data.courses_count),
         teachersAndCentersCount: formatStatNumber(combinedTeachersCenters),
         studentsCount: formatStatNumber(data.students_count),
+        dailyAvgVisitors: formatStatNumber(data.daily_avg_visitors),
       });
     } catch (err: unknown) {
       console.error('Statistikani yuklashda xatolik:', err);
